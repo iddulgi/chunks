@@ -50,15 +50,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .sec h3{margin:0;font-size:15px;letter-spacing:-.02em}
 .sec span{color:var(--mute);font-size:12px}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-bottom:26px}
-.folder{position:relative;display:block;aspect-ratio:1/1;color:#fff}
-.folder .bl{position:absolute;inset:2%;width:96%;height:96%;overflow:visible;filter:drop-shadow(0 0 14px var(--g));animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
-.folder .eye{fill:#fff;filter:drop-shadow(0 0 3px #fff);transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--d)}
-.folder .tx{position:absolute;left:0;right:0;top:56%;text-align:center;transform:rotate(-4deg);pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.22),0 0 12px rgba(0,0,0,.25)}
-.folder b{display:block;font-size:18px;letter-spacing:-.01em;font-weight:700}
-.folder small{display:block;margin-top:3px;font-size:11px;font-weight:600;opacity:.85;letter-spacing:.04em}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(1.2deg)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-bottom:26px}
+.folder{position:relative;display:block;aspect-ratio:1/1.14;color:#fff;text-align:center}
+.folder .bl{display:block;width:100%;height:auto;overflow:visible;animation:bob 4.8s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 90%}
+.folder .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--d)}
+.folder .tx{margin-top:-2px}
+.folder b{display:block;font-size:16px;letter-spacing:-.01em;font-weight:700}
+.folder small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.04em}
+@keyframes bob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 @media (prefers-reduced-motion:reduce){.folder .bl,.folder .eye{animation:none}}
 .grid.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:26px;margin:0 -20px 30px;padding:0 20px 16px;scrollbar-width:none}
 .grid.gallery::-webkit-scrollbar{display:none}
@@ -151,7 +151,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="38" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 14 -9.4" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in"/></filter>
+<filter id="fur" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" seed="7" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.72" result="fl"/><feComposite in="fl" in2="d" operator="in" result="flc"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="n3"/><feColorMatrix in="n3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.5 -.78" result="dk"/><feComposite in="dk" in2="d" operator="in" result="dkc"/><feMerge><feMergeNode in="d"/><feMergeNode in="flc"/><feMergeNode in="dkc"/></feMerge></filter>
+<filter id="furd" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 .75  0 0 0 0 .75  0 0 0 0 .8  0 0 0 1.2 -.62" result="fl"/><feComposite in="fl" in2="d" operator="in" result="flc"/><feMerge><feMergeNode in="d"/><feMergeNode in="flc"/></feMerge></filter>
+<filter id="soft" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs></svg>
 <div id="app"></div>
 <div id="quiz" class="hidden"></div>
@@ -205,24 +207,66 @@ addEventListener('hashchange', route);
 
 /* ---------- 홈 ---------- */
 const viewMode = 'icons';
-function blob(k, a, ph, k2, a2, ph2, sx, sy){
-  let d = '';
-  for (let i = 0; i <= 120; i++) {
-    const t = i / 120 * Math.PI * 2;
-    const r = .98 * (1 + a * Math.sin(k * t + ph) + a2 * Math.sin(k2 * t + ph2));
-    d += (i ? 'L' : 'M') + (Math.cos(t) * r * sx).toFixed(3) + ',' + (Math.sin(t) * r * sy).toFixed(3);
-  }
-  return d + 'Z';
-}
-const BLOBS = [
-  { d: blob(11, .06, 0, 2, .03, 1, 1, 1),       c1:'#9be8ff', c2:'#3f9bff', c3:'#2457ff', glow:'rgba(70,160,255,.55)', tilt:-6 },   // 일상: 톱니 파랑
-  { d: blob(4, .10, .6, 3, .05, 0, 1.05, .95),  c1:'#d6fff3', c2:'#5fe3d0', c3:'#1fa9c9', glow:'rgba(70,230,210,.5)', tilt:5 },     // 여행: 구름 민트
-  { d: blob(5, .08, 1.2, 2, .08, 2, 1, .96),    c1:'#d9ff9a', c2:'#6fe05a', c3:'#25b862', glow:'rgba(110,235,90,.5)', tilt:-4 },    // 회사: 초록
-  { d: blob(3, .16, .4, 5, .04, 0, 1.02, .98),  c1:'#ffb0ec', c2:'#ff49bd', c3:'#d1128c', glow:'rgba(255,70,190,.55)', tilt:7 },    // 감정: 핑크
-  { d: blob(6, .07, .3, 3, .07, 2, .98, 1),     c1:'#ffe0a3', c2:'#ff9a52', c3:'#ff5a3c', glow:'rgba(255,140,80,.55)', tilt:-8 },   // 친구: 주황
-  { d: blob(3, .13, 2, 4, .07, 1, 1.03, .95),   c1:'#e8d0ff', c2:'#a678ff', c3:'#6a3df0', glow:'rgba(150,110,255,.55)', tilt:4 },   // 의견: 보라
-  { d: blob(4, .15, 0, 2, .05, 1, 1.08, .92),   c1:'#fffbb0', c2:'#ffe14d', c3:'#ffab1f', glow:'rgba(255,215,70,.5)', tilt:-5 },    // 음식: 노랑 구름
-  { d: blob(8, .05, 1, 3, .09, 0, .96, 1),      c1:'#c8fff1', c2:'#4fe6c4', c3:'#1a93b8', glow:'rgba(60,220,200,.5)', tilt:6 },     // 부탁: 청록
+const grad = (id, a, b, c) => `<radialGradient id="${id}" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const fur = (d, id, f = 'fur') => `<path d="${d}" fill="url(#${id})" filter="url(#${f})"/>`;
+const shadow = `<ellipse cx="100" cy="183" rx="74" ry="7" fill="#000" opacity=".5" filter="url(#soft)"/>`;
+const oval = (x, y, rx = 6, ry = 10) => `<ellipse class="eye" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#111"/><ellipse cx="${x - rx * .3}" cy="${y - ry * .45}" rx="${rx * .28}" ry="${ry * .2}" fill="#fff" opacity=".55"/>`;
+const BODY = {
+  cloud: 'M20,150 C14,118 40,92 72,96 C84,80 118,78 132,98 C160,92 186,116 180,150 C178,172 158,180 100,180 C50,180 24,174 20,150Z',
+  dome: 'M26,160 C20,110 56,84 100,84 C146,84 182,112 176,160 C174,176 150,180 100,180 C54,180 28,176 26,160Z',
+  tri: 'M100,44 C124,44 148,98 170,138 C182,160 170,180 140,180 H60 C30,180 18,160 30,138 C52,98 76,44 100,44Z',
+  heart: 'M100,96 C100,70 70,64 50,78 C26,96 22,140 40,164 C52,180 80,182 100,180 C120,182 150,180 162,164 C180,140 176,96 152,78 C132,64 100,70 100,96Z',
+  round: 'M28,150 C22,110 50,82 100,82 C150,82 178,110 172,150 C170,174 146,180 100,180 C54,180 30,174 28,150Z',
+  bean: 'M54,172 C36,130 46,86 100,80 C154,86 164,130 146,172 C138,184 62,184 54,172Z',
+  squat: 'M20,158 C14,120 40,96 70,100 C80,86 120,86 130,100 C162,96 186,120 180,158 C178,176 150,180 100,180 C50,180 22,176 20,158Z',
+};
+const CHARS = [
+  // 일상: 파란 구름 + 베레모
+  i => `<defs>${grad('c'+i,'#74d2ff','#1f95ff','#0a58d8')}${grad('b'+i,'#3a3a3e','#1a1a1d','#0a0a0b')}</defs>${shadow}
+    ${fur(BODY.cloud,'c'+i)}${oval(84,132)}${oval(122,132)}
+    <g transform="rotate(-10 72 84)">${`<ellipse cx="72" cy="86" rx="52" ry="22" fill="url(#b${i})" filter="url(#furd)"/>`}<circle cx="58" cy="58" r="10" fill="url(#b${i})" filter="url(#furd)"/></g>`,
+  // 여행: 초록 개구리
+  i => `<defs>${grad('c'+i,'#dcff82','#a8e84e','#6db83a')}</defs>${shadow}
+    ${fur(BODY.dome,'c'+i)}<circle cx="66" cy="96" r="25" fill="url(#c${i})" filter="url(#fur)"/><circle cx="134" cy="94" r="25" fill="url(#c${i})" filter="url(#fur)"/>
+    <circle cx="68" cy="94" r="18" fill="#fff"/><circle cx="132" cy="92" r="18" fill="#fff"/>
+    <circle class="eye" cx="72" cy="95" r="10" fill="#111"/><circle class="eye" cx="127" cy="93" r="10" fill="#111"/><circle cx="75" cy="91" r="3" fill="#fff"/><circle cx="124" cy="89" r="3" fill="#fff"/>`,
+  // 회사: 노란 세모 + 동그란 안경
+  i => `<defs>${grad('c'+i,'#ffe27a','#ffbb35','#ee931c')}</defs>${shadow}
+    ${fur(BODY.tri,'c'+i)}
+    <g fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"><circle cx="76" cy="132" r="21"/><circle cx="124" cy="132" r="21"/><path d="M97,130 Q100,126 103,130M55,128 L44,125M145,128 L156,125"/></g>
+    <g class="eye" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"><path d="M67,134 Q76,142 85,134M115,134 Q124,142 133,134"/></g>`,
+  // 감정: 핑크 하트 + 선글라스
+  i => `<defs>${grad('c'+i,'#ff8fdc','#ff3fb4','#c5147c')}</defs>${shadow}
+    ${fur(BODY.heart,'c'+i)}
+    <g fill="#141414" stroke="#141414"><circle cx="78" cy="128" r="17"/><circle cx="124" cy="128" r="17"/></g><path d="M94,126 Q101,121 108,126M62,124 L46,120M140,124 L156,120" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="121" rx="5" ry="2.5" fill="#fff" opacity=".35"/><ellipse cx="118" cy="121" rx="5" ry="2.5" fill="#fff" opacity=".35"/>`,
+  // 친구: 주황 고양이
+  i => `<defs>${grad('c'+i,'#ffc191','#ff8745','#d9561f')}</defs>${shadow}
+    ${fur('M42,104 L48,56 Q52,46 62,54 L92,84Z','c'+i)}${fur('M158,104 L152,56 Q148,46 138,54 L108,84Z','c'+i)}
+    <path d="M54,92 L56,68 L74,84Z M146,92 L144,68 L126,84Z" fill="#ff9aa0" opacity=".7"/>
+    ${fur(BODY.round,'c'+i)}${oval(78,130)}${oval(122,130)}
+    <ellipse cx="60" cy="148" rx="10" ry="5.5" fill="#ff5f6d" opacity=".5"/><ellipse cx="140" cy="148" rx="10" ry="5.5" fill="#ff5f6d" opacity=".5"/>
+    <path d="M92,146 Q96,153 100,146 Q104,153 108,146" stroke="#2a1208" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  // 의견: 보라 + 전구 안테나
+  i => `<defs>${grad('c'+i,'#dcc4ff','#9a70ff','#5f3bc9')}${grad('y'+i,'#fff7a8','#ffe14d','#ffb41f')}</defs>${shadow}
+    <path d="M100,86 L100,52" stroke="#4a2f9a" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="42" r="14" fill="url(#y${i})" filter="url(#fur)"/>
+    ${fur(BODY.bean,'c'+i)}
+    <circle class="eye" cx="82" cy="128" r="8.5" fill="#111"/><circle class="eye" cx="118" cy="128" r="8.5" fill="#111"/><circle cx="85" cy="124.5" r="2.6" fill="#fff"/><circle cx="121" cy="124.5" r="2.6" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="4.5" ry="5.5" fill="#2a1558"/>`,
+  // 음식: 코랄 + 요리사 모자
+  i => `<defs>${grad('c'+i,'#ffb0a0','#ff6d5e','#c8403d')}${grad('w'+i,'#ffffff','#f1f1f3','#c9cad0')}</defs>${shadow}
+    ${fur(BODY.round,'c'+i)}
+    <circle cx="68" cy="58" r="20" fill="url(#w${i})" filter="url(#fur)"/><circle cx="132" cy="58" r="20" fill="url(#w${i})" filter="url(#fur)"/><circle cx="100" cy="46" r="25" fill="url(#w${i})" filter="url(#fur)"/>
+    <rect x="58" y="62" width="84" height="26" rx="10" fill="url(#w${i})" filter="url(#fur)"/>
+    <g class="eye" fill="none" stroke="#1a0b0b" stroke-width="4" stroke-linecap="round"><path d="M68,132 Q77,121 86,132M114,132 Q123,121 132,132"/></g>
+    <ellipse cx="62" cy="146" rx="10" ry="5.5" fill="#fff" opacity=".35"/><ellipse cx="138" cy="146" rx="10" ry="5.5" fill="#fff" opacity=".35"/>
+    <path d="M92,144 Q100,155 108,144Z" fill="#7a1f1f"/>`,
+  // 부탁: 청록 + 데이지 꽃
+  i => `<defs>${grad('c'+i,'#a6f6e6','#47d4c2','#1b8ea3')}${grad('w'+i,'#ffffff','#f4f4f6','#cfd0d6')}</defs>${shadow}
+    ${fur(BODY.squat,'c'+i)}
+    <g transform="translate(60 92)">${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-12" rx="7" ry="10" fill="url(#w${i})" transform="rotate(${a})"/>`).join('')}<circle r="7" fill="#ffd23d"/></g>
+    <ellipse class="eye" cx="80" cy="134" rx="10" ry="13" fill="#111"/><ellipse class="eye" cx="120" cy="134" rx="10" ry="13" fill="#111"/>
+    <circle cx="84" cy="128" r="4.5" fill="#fff"/><circle cx="124" cy="128" r="4.5" fill="#fff"/><circle cx="78" cy="139" r="2" fill="#fff" opacity=".8"/><circle cx="118" cy="139" r="2" fill="#fff" opacity=".8"/>
+    <path d="M94,152 Q100,158 106,152" stroke="#0d4b57" stroke-width="3" fill="none" stroke-linecap="round"/>`,
 ];
 function viewHome(){
   const t = chunkOfDay(dayIndex), tc = catOf(t.cat);
@@ -231,14 +275,9 @@ function viewHome(){
     const got = all.filter(x => isLearned(x.id)).length;
     const cnt = `${got} / ${all.length}`;
     if (viewMode === 'list') return `<a class="lrow" href="#/cat/${c[0]}" style="background:${c[3]}"><div class="tx"><b>${c[1]} · ${c[2]}</b><small>${cnt}</small></div></a>`;
-    const i = CATS.indexOf(c), B = BLOBS[i];
-    return `<a class="folder" href="#/cat/${c[0]}" style="--g:${B.glow};--d:${-i * .7}s">
-      <svg class="bl" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true">
-        <defs><radialGradient id="g${i}" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="${B.c1}"/><stop offset=".55" stop-color="${B.c2}"/><stop offset="1" stop-color="${B.c3}"/></radialGradient></defs>
-        <path d="${B.d}" fill="url(#g${i})"/>
-        <path d="${B.d}" fill="#fff" filter="url(#grain)" opacity=".9"/>
-        <g transform="rotate(${B.tilt} 0 -.28)"><rect class="eye" x="-.27" y="-.46" width=".13" height=".34" rx=".065"/><rect class="eye" x=".14" y="-.46" width=".13" height=".34" rx=".065"/></g>
-      </svg>
+    const i = CATS.indexOf(c);
+    return `<a class="folder" href="#/cat/${c[0]}" style="--d:${-i * .6}s">
+      <svg class="bl" viewBox="0 0 200 200" aria-hidden="true">${CHARS[i](i)}</svg>
       <div class="tx"><b>${c[1]}</b><small>${cnt}</small></div></a>`;
   }).join('');
   app.innerHTML = `
