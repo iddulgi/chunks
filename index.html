@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#222425">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chunks">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Daily Chunks</title>
+<style>
+:root{
+  --bg:#222425; --ink:#fff; --mute:#85888b; --card:#2d2f31;
+  --yellow:#f2fa6b; --lav:#b9bdd9; --lime:#c8f58c; --forest:#2c4030;
+  --r:28px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"SF Pro Display","Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;
+  padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 40px)}
+.hidden{display:none!important}
+
+/* ---------- home ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}
+.top h1{font-size:24px;letter-spacing:-.03em;margin:0;font-weight:700}
+.top .right{display:flex;gap:10px;position:relative}
+.pill{height:38px;min-width:38px;border-radius:19px;color:#161a14;background:rgba(255,255,255,.92);
+  box-shadow:0 4px 18px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font-weight:600;font-size:13px}
+.pill svg{width:17px;height:17px}
+.menu{color:#161a14;position:absolute;top:48px;right:0;z-index:20;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);border-radius:34px;padding:12px 10px;min-width:250px;
+  box-shadow:0 10px 40px rgba(0,0,0,.14)}
+.menu button{display:flex;align-items:center;width:100%;padding:14px 18px 14px 14px;font-size:17px;font-weight:500;border-radius:18px}
+.menu .ck{width:30px;font-size:18px}
+
+.today{display:block;text-decoration:none;color:inherit;width:100%;text-align:left;background:var(--card);border-radius:22px;
+  padding:16px 18px 18px;margin-bottom:22px}
+.eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.75}
+.today h2{font-size:22px;line-height:1.15;letter-spacing:-.03em;margin:8px 0 5px;font-weight:600}
+.today p{margin:0;font-size:13px;color:var(--mute)}
+
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px 14px}
+.sec h3{margin:0;font-size:15px;letter-spacing:-.02em}
+.sec span{color:var(--mute);font-size:12px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-bottom:26px}
+.folder{position:relative;display:block;aspect-ratio:1/1;color:#fff}
+.folder .bl{position:absolute;inset:2%;width:96%;height:96%;overflow:visible;filter:drop-shadow(0 0 14px var(--g));animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
+.folder .eye{fill:#fff;filter:drop-shadow(0 0 3px #fff);transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--d)}
+.folder .tx{position:absolute;left:0;right:0;top:56%;text-align:center;transform:rotate(-4deg);pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.22),0 0 12px rgba(0,0,0,.25)}
+.folder b{display:block;font-size:18px;letter-spacing:-.01em;font-weight:700}
+.folder small{display:block;margin-top:3px;font-size:11px;font-weight:600;opacity:.85;letter-spacing:.04em}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(1.2deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.folder .bl,.folder .eye{animation:none}}
+.grid.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:26px;margin:0 -20px 30px;padding:0 20px 16px;scrollbar-width:none}
+.grid.gallery::-webkit-scrollbar{display:none}
+.grid.gallery .folder{flex:0 0 70%;scroll-snap-align:center}
+.lrow{color:#161a14;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;margin-bottom:10px}
+.lrow .tx{flex:1}.lrow b{font-size:15px;letter-spacing:-.02em}.lrow small{display:block;font-size:13px;font-weight:600;opacity:.55;margin-top:2px}
+
+.hist{background:var(--card);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.row:last-child{border-bottom:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.row .tx{flex:1;min-width:0}
+.row b{display:block;font-size:14px;letter-spacing:-.01em}
+.row small{color:var(--mute);font-size:12px;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .dt{color:var(--mute);font-size:11px;flex:none}
+.row.lock b{color:#5d6063}
+
+/* ---------- detail ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 18px}
+.back{width:38px;height:38px;border-radius:50%;color:#161a14;background:rgba(255,255,255,.92);font-size:20px}
+.hero{color:#161a14;border-radius:22px;padding:26px 24px 30px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between}
+.hero h1{font-size:30px;line-height:1.08;letter-spacing:-.035em;margin:14px 0 0;font-weight:800}
+.hero .ko{font-size:14px;margin-top:16px;font-weight:500}
+.hero .btns{display:flex;gap:10px;margin-top:28px}
+.chip{height:40px;padding:0 16px;border-radius:20px;background:rgba(0,0,0,.12);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);color:#fff}
+.exs{margin-top:14px;border-radius:var(--r);overflow:hidden;background:var(--lav)}
+.ex{display:block;width:100%;text-align:left;padding:20px 22px;border-bottom:1px solid rgba(0,0,0,.85)}
+.ex:last-child{border-bottom:0}
+.ex .l{font-size:12px;font-weight:800;letter-spacing:.1em}
+.ex .en{font-size:21px;line-height:1.3;margin-top:8px;letter-spacing:-.015em}
+.ex .kr{font-size:16px;margin-top:8px;color:#2b2f44;display:none}
+.ex.open .kr{display:block}
+.hint{margin:12px 6px 0;color:var(--mute);font-size:13px}
+.tip{margin-top:14px;background:var(--card);border-radius:var(--r);padding:20px 22px;box-shadow:0 6px 22px rgba(0,0,0,.05)}
+.tip .eyebrow{opacity:.5}
+.tip p{margin:8px 0 0;font-size:16px;line-height:1.5}
+
+
+/* ---------- chunk page (dark) ---------- */
+#app.cvpage{padding:0 0 calc(env(safe-area-inset-bottom) + 50px)}
+.cv-hero{position:relative;height:330px;background:#1d1c2b url(hero.jpg) center 28%/cover no-repeat;overflow:hidden}
+.cv-hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(34,36,37,.92))}
+.cv-back{position:absolute;z-index:3;left:18px;top:calc(env(safe-area-inset-top) + 16px);height:38px;padding:0 16px;border-radius:19px;background:rgba(20,20,22,.55);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;text-decoration:none}
+.cv-meta{position:absolute;z-index:3;right:20px;top:calc(env(safe-area-inset-top) + 24px);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:600}
+.cv-title{position:absolute;z-index:3;left:22px;right:22px;bottom:20px;margin:0;font-size:46px;line-height:1.02;letter-spacing:-.04em;font-weight:600;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.cv-body{padding:26px 22px 0}
+.cv-label{font-size:12px;color:#8d9093;letter-spacing:.02em}
+.cv-big{font-size:30px;line-height:1.22;letter-spacing:-.025em;font-weight:500;margin:14px 0 22px;color:#fff;word-break:keep-all}
+.cv-acts{display:flex;gap:10px;margin-bottom:30px}
+.cv-btn{height:40px;padding:0 20px;border-radius:20px;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600}
+.cv-btn.on{background:#fff;color:#222425;border-color:#fff}
+.cv-ex{display:block;width:100%;text-align:left;padding:24px 0;border-top:1px solid rgba(255,255,255,.12)}
+.cv-ex h4{margin:0 0 10px;font-size:15px;font-weight:700;color:#fff}
+.cv-ex .en{font-size:21px;line-height:1.35;letter-spacing:-.015em;color:#e4e5e6}
+.cv-ex .kr{font-size:15px;line-height:1.5;color:#85888b;margin-top:8px}
+
+/* ---------- quiz ---------- */
+#quiz{position:fixed;inset:0;background:#dcdccf;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.qwrap{position:relative;width:100%;max-width:420px}
+.qwrap::before{content:"";position:absolute;inset:-8px 6px 8px -10px;background:#f0f0ea;border-radius:30px;transform:rotate(-3deg)}
+.qwrap::after{content:"";position:absolute;inset:6px -10px -6px 12px;background:#e9e9e2;border-radius:30px;transform:rotate(2.5deg);z-index:-1}
+.qcard{position:relative;background:#fff;border-radius:30px;padding:28px 26px 26px;color:var(--forest);box-shadow:0 20px 60px rgba(0,0,0,.12)}
+.qtop{display:flex;align-items:center;gap:6px}
+.segs{flex:1;display:flex;gap:6px}
+.segs i{flex:1;height:5px;border-radius:3px;background:#d8d9d2}
+.segs i.on{background:var(--forest)}
+.x{width:34px;height:34px;border-radius:50%;background:#b8b9b0;color:#fff;font-size:15px;margin-left:12px;font-weight:700}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qn{margin-top:34px}
+.qt{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:14px 0 6px;font-weight:600}
+.qs{font-size:15px;color:#6a7a6c;margin:0 0 6px;min-height:20px}
+.opts{margin:18px 0 28px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 8px;font-size:19px;border-radius:14px}
+.opt .rd{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--forest);flex:none;display:grid;place-items:center;font-size:14px;color:#fff}
+.opt.sel .rd{background:var(--forest)}
+.opt.ok{background:#e4f8cd}.opt.ok .rd{background:#4f8f2a;border-color:#4f8f2a}
+.opt.no{background:#fde4e0}.opt.no .rd{background:#c9503f;border-color:#c9503f}
+.qbtm{display:flex;justify-content:flex-end;align-items:center;gap:26px}
+.qbtm .bk{font-size:18px;font-weight:500}
+.next{background:var(--lime);border:2px solid #b4e579;border-radius:18px;padding:16px 36px;font-size:19px;font-weight:600}
+.next:disabled{opacity:.4}
+.score{font-size:64px;font-weight:800;letter-spacing:-.04em;margin:16px 0 4px}
+.wrong{margin:8px 0 20px;max-height:200px;overflow:auto}
+.wrong div{padding:10px 0;border-bottom:1px solid #eee;font-size:16px}
+.wrong small{display:block;color:#6a7a6c;margin-top:2px}
+.empty{padding:30px 10px;text-align:center;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="38" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 14 -9.4" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in"/></filter>
+</defs></svg>
+<div id="app"></div>
+<div id="quiz" class="hidden"></div>
+
+<script src="chunks1.js"></script>
+<script src="chunks2.js"></script>
+<script src="chunks3.js"></script>
+<script src="chunks4.js"></script>
+<script src="data.js"></script>
+<script>
+/* ---------- 상태 ---------- */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)) }
+};
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const toDay = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y, m-1, d) / 864e5 };
+
+let start = store.get('start', null);
+if (!start) { start = ymd(new Date()); store.set('start', start); }
+const startDay = toDay(start);
+const qDay = new URLSearchParams(location.search).get('day');   // 미리보기용: ?day=10
+const dayIndex = qDay !== null ? +qDay : Math.max(0, toDay(ymd(new Date())) - startDay);
+const N = CHUNKS.length;
+const chunkOfDay = i => CHUNKS[i % N];
+const learnedCount = Math.min(dayIndex + 1, N);
+const OPEN_PER_CAT = 5;                                          // 폴더마다 미리 열어 두는 개수
+const catRank = {}; { const n = {}; CHUNKS.forEach(c => { catRank[c.id] = n[c.cat] = (n[c.cat] || 0) + 1; }); }
+const isLearned = id => id < learnedCount || catRank[id] <= OPEN_PER_CAT;
+const learned = CHUNKS.filter(c => isLearned(c.id));             // 열려 있는 것
+const dayOf = id => id;
+const dl = id => id < learnedCount ? dateOfDay(id) : '미리 열림';                                          // id가 곧 배운 날(0일차~)
+const dateOfDay = i => { const t = new Date((startDay + i) * 864e5); return (t.getUTCMonth()+1) + '월 ' + t.getUTCDate() + '일'; };
+const catOf = id => CATS.find(c => c[0] === id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const keyOf = c => c.p.split('~')[0].trim();
+
+/* ---------- 라우터 ---------- */
+function route(){
+  scrollTo(0, 0);
+  const [, page, arg] = location.hash.split('/');
+  app.classList.toggle('cvpage', page === 'chunk');
+  if (page === 'cat') return viewCat(arg);
+  if (page === 'chunk') return viewChunk(+arg);
+  if (page === 'all') return viewAll();
+  viewHome();
+}
+addEventListener('hashchange', route);
+
+/* ---------- 홈 ---------- */
+const viewMode = 'icons';
+function blob(k, a, ph, k2, a2, ph2, sx, sy){
+  let d = '';
+  for (let i = 0; i <= 120; i++) {
+    const t = i / 120 * Math.PI * 2;
+    const r = .98 * (1 + a * Math.sin(k * t + ph) + a2 * Math.sin(k2 * t + ph2));
+    d += (i ? 'L' : 'M') + (Math.cos(t) * r * sx).toFixed(3) + ',' + (Math.sin(t) * r * sy).toFixed(3);
+  }
+  return d + 'Z';
+}
+const BLOBS = [
+  { d: blob(11, .06, 0, 2, .03, 1, 1, 1),       c1:'#9be8ff', c2:'#3f9bff', c3:'#2457ff', glow:'rgba(70,160,255,.55)', tilt:-6 },   // 일상: 톱니 파랑
+  { d: blob(4, .10, .6, 3, .05, 0, 1.05, .95),  c1:'#d6fff3', c2:'#5fe3d0', c3:'#1fa9c9', glow:'rgba(70,230,210,.5)', tilt:5 },     // 여행: 구름 민트
+  { d: blob(5, .08, 1.2, 2, .08, 2, 1, .96),    c1:'#d9ff9a', c2:'#6fe05a', c3:'#25b862', glow:'rgba(110,235,90,.5)', tilt:-4 },    // 회사: 초록
+  { d: blob(3, .16, .4, 5, .04, 0, 1.02, .98),  c1:'#ffb0ec', c2:'#ff49bd', c3:'#d1128c', glow:'rgba(255,70,190,.55)', tilt:7 },    // 감정: 핑크
+  { d: blob(6, .07, .3, 3, .07, 2, .98, 1),     c1:'#ffe0a3', c2:'#ff9a52', c3:'#ff5a3c', glow:'rgba(255,140,80,.55)', tilt:-8 },   // 친구: 주황
+  { d: blob(3, .13, 2, 4, .07, 1, 1.03, .95),   c1:'#e8d0ff', c2:'#a678ff', c3:'#6a3df0', glow:'rgba(150,110,255,.55)', tilt:4 },   // 의견: 보라
+  { d: blob(4, .15, 0, 2, .05, 1, 1.08, .92),   c1:'#fffbb0', c2:'#ffe14d', c3:'#ffab1f', glow:'rgba(255,215,70,.5)', tilt:-5 },    // 음식: 노랑 구름
+  { d: blob(8, .05, 1, 3, .09, 0, .96, 1),      c1:'#c8fff1', c2:'#4fe6c4', c3:'#1a93b8', glow:'rgba(60,220,200,.5)', tilt:6 },     // 부탁: 청록
+];
+function viewHome(){
+  const t = chunkOfDay(dayIndex), tc = catOf(t.cat);
+  const folders = CATS.map(c => {
+    const all = CHUNKS.filter(x => x.cat === c[0]);
+    const got = all.filter(x => isLearned(x.id)).length;
+    const cnt = `${got} / ${all.length}`;
+    if (viewMode === 'list') return `<a class="lrow" href="#/cat/${c[0]}" style="background:${c[3]}"><div class="tx"><b>${c[1]} · ${c[2]}</b><small>${cnt}</small></div></a>`;
+    const i = CATS.indexOf(c), B = BLOBS[i];
+    return `<a class="folder" href="#/cat/${c[0]}" style="--g:${B.glow};--d:${-i * .7}s">
+      <svg class="bl" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true">
+        <defs><radialGradient id="g${i}" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="${B.c1}"/><stop offset=".55" stop-color="${B.c2}"/><stop offset="1" stop-color="${B.c3}"/></radialGradient></defs>
+        <path d="${B.d}" fill="url(#g${i})"/>
+        <path d="${B.d}" fill="#fff" filter="url(#grain)" opacity=".9"/>
+        <g transform="rotate(${B.tilt} 0 -.28)"><rect class="eye" x="-.27" y="-.46" width=".13" height=".34" rx=".065"/><rect class="eye" x=".14" y="-.46" width=".13" height=".34" rx=".065"/></g>
+      </svg>
+      <div class="tx"><b>${c[1]}</b><small>${cnt}</small></div></a>`;
+  }).join('');
+  app.innerHTML = `
+    <div class="top">
+      <h1>Hey</h1>
+      <div class="right">
+        <button class="pill" id="qbtn">퀴즈</button>
+        
+      </div>
+    </div>
+    <a class="today" href="#/chunk/${t.id}">
+      <div class="eyebrow">Day ${dayIndex + 1} · ${tc[1]}</div>
+      <h2>${esc(t.p)}</h2>
+      <p>${esc(t.ko)}</p>
+    </a>
+    <div class="sec"><h3>폴더</h3><span>${learned.length} / ${N} 열림</span></div>
+    <div class="grid ${viewMode}">${folders}</div>`;
+  $('#qbtn').onclick = startQuiz;
+}
+function rowHtml(c){
+  const cat = catOf(c.cat);
+  return `<a class="row" href="#/chunk/${c.id}" style="text-decoration:none;color:inherit">
+    <i class="dot" style="background:${cat[3]}"></i>
+    <div class="tx"><b>${esc(c.p)}</b><small>${esc(c.ko)}</small></div>
+    <span class="dt">${dl(c.id)}</span></a>`;
+}
+
+/* ---------- 전체 기록 ---------- */
+function viewAll(){
+  app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14">‹</a><span class="mono" style="opacity:.5">History</span><span style="width:46px"></span></div>
+    <div class="top" style="margin-top:0"><h1>지난 기록</h1></div>
+    <div class="hist">${learned.slice().reverse().map(rowHtml).join('')}</div>`;
+}
+
+/* ---------- 카테고리 ---------- */
+function viewCat(id){
+  const c = catOf(id), all = CHUNKS.filter(x => x.cat === id);
+  const got = all.filter(x => isLearned(x.id));
+  const rows = all.map(x => isLearned(x.id) ? rowHtml(x)
+    : `<div class="row lock"><i class="dot" style="background:#ddd"></i><div class="tx"><b>아직 안 배운 청크</b><small>곧 만나요</small></div><span class="dt">잠김</span></div>`).join('');
+  app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14">‹</a><span style="width:46px"></span></div>
+    <div class="hero" style="background:${c[3]};min-height:150px">
+      <div><div class="eyebrow">${c[2]}</div><h1>${c[1]}</h1></div>
+      <div class="ko">${got.length} / ${all.length} 배웠어요</div></div>
+    <div class="hist" style="margin-top:16px">${rows}</div>`;
+}
+
+/* ---------- 청크 상세 ---------- */
+function speak(t){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9;
+  speechSynthesis.speak(u);
+}
+function viewChunk(id){
+  const c = CHUNKS[id];
+  if (!c || !isLearned(id)) { location.hash = '#/'; return; }
+  const cat = catOf(c.cat);
+  const saved = store.get('saved', []);
+  app.innerHTML = `<div class="cv-hero">
+      <a class="cv-back" href="#/" onclick="if(history.length>1){history.back();return false}">Back</a>
+      <h1 class="cv-title">${esc(c.p)}</h1></div>
+    <div class="cv-body">
+      <div class="cv-label">${dl(id)}</div>
+      <div class="cv-big">${esc(c.ko)}</div>
+      <div class="cv-acts"><button class="cv-btn" id="sp">듣기</button><button class="cv-btn ${saved.includes(id)?'on':''}" id="sv">${saved.includes(id)?'저장됨':'저장'}</button></div>
+      ${c.ex.map((e,i) => `<button class="cv-ex"><h4>Example 0${i+1}</h4><div class="en">${esc(e[0])}</div><div class="kr">${esc(e[1])}</div></button>`).join('')}
+      ${c.tip ? `<div class="cv-ex"><h4>Tip</h4><div class="kr" style="margin:0">${esc(c.tip)}</div></div>` : ''}
+    </div>`;
+  $('#sp').onclick = () => speak(c.ex.map(e => e[0]).join(' ... '));
+  $('#sv').onclick = () => { const s = store.get('saved', []); const i = s.indexOf(id); i < 0 ? s.push(id) : s.splice(i, 1); store.set('saved', s); viewChunk(id); };
+  document.querySelectorAll('.cv-ex').forEach((b, i) => { if (c.ex[i]) b.onclick = () => speak(c.ex[i][0]); });
+}
+
+/* ---------- 퀴즈 ---------- */
+let Q = null;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function startQuiz(){
+  const pool = shuffle(learned).slice(0, 6);
+  const qs = pool.map((c, i) => {
+    const ex = c.ex[Math.random() * c.ex.length | 0];
+    const blank = ex[0].replace(new RegExp(keyOf(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '_____');
+    const useBlank = i % 2 === 1 && blank !== ex[0] && /[A-Za-z]/.test(blank.replace('_____', ''));
+    const others = shuffle(CHUNKS.filter(x => x.id !== c.id && x.cat !== c.cat)).slice(0, 2)
+      .concat(shuffle(CHUNKS.filter(x => x.id !== c.id && x.cat === c.cat)).slice(0, 1));
+    return {
+      c, opts: shuffle([c, ...others]),
+      title: useBlank ? blank : `“${c.ko}”`,
+      sub: useBlank ? ex[1] : '이 뜻을 가진 청크는?'
+    };
+  });
+  Q = { qs, i: 0, picked: [], done: false };
+  $('#quiz').classList.remove('hidden');
+  renderQ();
+}
+function renderQ(){
+  const el = $('#quiz');
+  if (Q.i >= Q.qs.length) {
+    const right = Q.qs.filter((q, i) => Q.picked[i] === q.c.id);
+    const wrong = Q.qs.filter((q, i) => Q.picked[i] !== q.c.id);
+    el.innerHTML = `<div class="qwrap"><div class="qcard">
+      <div class="qtop"><div class="segs">${Q.qs.map(() => '<i class="on"></i>').join('')}</div><button class="x" onclick="closeQ()">✕</button></div>
+      <div class="qn mono">Result</div>
+      <div class="score">${right.length}<span style="font-size:30px;opacity:.4"> / ${Q.qs.length}</span></div>
+      <div class="qs">${wrong.length ? '다시 볼 청크' : '전부 맞혔어요! 🎉'}</div>
+      <div class="wrong">${wrong.map(q => `<div><b>${esc(q.c.p)}</b><small>${esc(q.c.ko)}</small></div>`).join('')}</div>
+      <div class="qbtm"><button class="bk" onclick="startQuiz()">다시</button><button class="next" onclick="closeQ()">끝내기</button></div>
+    </div></div>`;
+    return;
+  }
+  const q = Q.qs[Q.i], p = Q.picked[Q.i], answered = p !== undefined;
+  el.innerHTML = `<div class="qwrap"><div class="qcard">
+    <div class="qtop"><div class="segs">${Q.qs.map((_, i) => `<i class="${i <= Q.i ? 'on' : ''}"></i>`).join('')}</div><button class="x" onclick="closeQ()">✕</button></div>
+    <div class="qn mono">Question ${String(Q.i + 1).padStart(2, '0')}</div>
+    <div class="qt">${esc(q.title)}</div>
+    <div class="qs">${esc(q.sub)}</div>
+    <div class="mono" style="color:#b2b4aa;margin-top:18px;font-size:13px">Select only one</div>
+    <div class="opts">${q.opts.map(o => {
+      let cls = '';
+      if (answered) cls = o.id === q.c.id ? 'ok' : (o.id === p ? 'no' : '');
+      else if (o.id === p) cls = 'sel';
+      return `<button class="opt ${cls}" data-id="${o.id}"><span class="rd">${cls === 'ok' ? '✓' : cls === 'no' ? '✕' : ''}</span>${esc(o.p)}</button>`;
+    }).join('')}</div>
+    <div class="qbtm">${Q.i > 0 ? '<button class="bk" id="bk">Back</button>' : ''}<button class="next" id="nx" ${answered ? '' : 'disabled'}>${Q.i === Q.qs.length - 1 ? 'Finish' : 'Next'}</button></div>
+  </div></div>`;
+  el.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (Q.picked[Q.i] !== undefined) return; Q.picked[Q.i] = +b.dataset.id; renderQ(); });
+  $('#nx').onclick = () => { Q.i++; renderQ(); };
+  $('#bk') && ($('#bk').onclick = () => { Q.i--; renderQ(); });
+}
+function closeQ(){ $('#quiz').classList.add('hidden'); Q = null; }
+
+route();
+if (new URLSearchParams(location.search).get('autoq')) startQuiz();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
