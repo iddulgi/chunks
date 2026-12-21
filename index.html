@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,"SF Pro Display","Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Apple SD Gothic Neo",sans-serif;
   -webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -29,13 +29,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 /* ---------- home ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}
+.top .right{margin-left:auto}
 .top h1{font-size:24px;letter-spacing:-.03em;margin:0;font-weight:700}
 .top .right{display:flex;gap:10px;position:relative}
 .pill{height:38px;min-width:38px;border-radius:19px;color:#161a14;background:rgba(255,255,255,.92);
   box-shadow:0 4px 18px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font-weight:600;font-size:13px}
 .pill svg{width:17px;height:17px}
 .menu{color:#161a14;position:absolute;top:48px;right:0;z-index:20;background:rgba(255,255,255,.96);
-  backdrop-filter:blur(14px);border-radius:34px;padding:12px 10px;min-width:250px;
+  backdrop-filter:blur(14px);border-radius:34px;padding:10px 8px;min-width:190px;
   box-shadow:0 10px 40px rgba(0,0,0,.14)}
 .menu button{display:flex;align-items:center;width:100%;padding:14px 18px 14px 14px;font-size:17px;font-weight:500;border-radius:18px}
 .menu .ck{width:30px;font-size:18px}
@@ -52,8 +53,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-bottom:26px}
 .folder{position:relative;display:block;color:#fff;text-align:center}
-.folder .bl{display:block;width:100%;height:auto;overflow:visible;animation:bob 4.8s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 90%}
-.folder .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--d)}
+.folder .bl{display:block;width:100%;height:auto;overflow:visible;animation:bob 2.2s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 90%}
+.folder .eye{transform-box:fill-box;transform-origin:center;animation:blink 3s infinite;animation-delay:var(--d)}
 .folder .tx{margin-top:-2px;padding-bottom:10px}
 .folder b{display:block;font-size:17px;letter-spacing:-.01em;font-weight:700}
 .folder small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.04em}
@@ -67,8 +68,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .rbtns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .rbtn{padding:14px;border-radius:16px;font-size:17px;font-weight:600;border:2px solid #d6d8cf;color:var(--forest);background:#fff}
 .rbtn.good{background:var(--lime);border-color:#b4e579}
-@keyframes bob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}20%{transform:translateY(-12px) rotate(-1.6deg) scale(.96,1.06)}42%{transform:translateY(0) rotate(0) scale(1.06,.93)}60%{transform:translateY(-5px) rotate(1.4deg) scale(.99,1.03)}80%{transform:translateY(0) rotate(0) scale(1.02,.98)}}
+@keyframes blink{0%,84%,100%{transform:scaleY(1)}87%{transform:scaleY(.1)}90%{transform:scaleY(1)}93%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.folder .bl,.folder .eye{animation:none}}
 .grid.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:26px;margin:0 -20px 30px;padding:0 20px 16px;scrollbar-width:none}
 .grid.gallery::-webkit-scrollbar{display:none}
@@ -113,7 +114,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .cv-hero{position:relative;height:330px;background:#1d1c2b url(hero.jpg) center 28%/cover no-repeat;overflow:hidden}
 .cv-hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(34,36,37,.92))}
-.cv-back{position:absolute;z-index:3;left:18px;top:calc(env(safe-area-inset-top) + 16px);height:38px;padding:0 16px;border-radius:19px;background:rgba(20,20,22,.55);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;text-decoration:none}
+.cv-back{width:38px;padding:0!important;justify-content:center;position:absolute;z-index:3;left:18px;top:calc(env(safe-area-inset-top) + 16px);height:38px;padding:0 16px;border-radius:19px;background:rgba(20,20,22,.55);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;text-decoration:none}
 .cv-meta{position:absolute;z-index:3;right:20px;top:calc(env(safe-area-inset-top) + 24px);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:600}
 .cv-title{position:absolute;z-index:3;left:22px;right:22px;bottom:20px;margin:0;font-size:46px;line-height:1.02;letter-spacing:-.04em;font-weight:600;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.25)}
 .cv-body{padding:26px 22px 0}
@@ -127,36 +128,59 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .cv-ex .en{font-size:21px;line-height:1.35;letter-spacing:-.015em;color:#e4e5e6}
 .cv-ex .kr{font-size:15px;line-height:1.5;color:#85888b;margin-top:8px}
 
-/* ---------- quiz ---------- */
-#quiz{position:fixed;inset:0;background:#dcdccf;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
-.qwrap{position:relative;width:100%;max-width:420px}
-.qwrap::before{content:"";position:absolute;inset:-8px 6px 8px -10px;background:#f0f0ea;border-radius:30px;transform:rotate(-3deg)}
-.qwrap::after{content:"";position:absolute;inset:6px -10px -6px 12px;background:#e9e9e2;border-radius:30px;transform:rotate(2.5deg);z-index:-1}
-.qcard{position:relative;background:#fff;border-radius:30px;padding:28px 26px 26px;color:var(--forest);box-shadow:0 20px 60px rgba(0,0,0,.12)}
+/* ---------- quiz (flat, dark) ---------- */
+#quiz{position:fixed;inset:0;background:var(--bg);z-index:50;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 22px) 22px 40px}
+.qwrap{width:100%;max-width:480px;margin:0 auto}
+.qcard{color:#fff}
 .qtop{display:flex;align-items:center;gap:6px}
 .segs{flex:1;display:flex;gap:6px}
-.segs i{flex:1;height:5px;border-radius:3px;background:#d8d9d2}
-.segs i.on{background:var(--forest)}
-.x{width:34px;height:34px;border-radius:50%;background:#b8b9b0;color:#fff;font-size:15px;margin-left:12px;font-weight:700}
-.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.qn{margin-top:34px}
+.segs i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+.segs i.on{background:#fff}
+.x{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:15px;margin-left:12px;font-weight:700}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.qn{margin-top:30px;color:var(--mute)}
+.qsent{margin:22px 0 0;font-size:clamp(28px,8.2vw,36px);line-height:1.3;letter-spacing:-.025em;font-weight:700;text-align:center;word-break:keep-all}
+.blank{display:inline-block;min-width:3.4em;height:1.05em;margin:0 .12em;border-radius:12px;background:rgba(255,255,255,.14);vertical-align:-.16em}
+.blank.fill{background:none;min-width:0;height:auto;border-radius:0;vertical-align:baseline;margin:0;color:var(--lime);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.qko{margin:18px 6px 0;font-size:16px;line-height:1.5;color:var(--mute);text-align:center}
 .qt{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:14px 0 6px;font-weight:600}
-.qs{font-size:15px;color:#6a7a6c;margin:0 0 6px;min-height:20px}
-.opts{margin:18px 0 28px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 8px;font-size:19px;border-radius:14px}
-.opt .rd{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--forest);flex:none;display:grid;place-items:center;font-size:14px;color:#fff}
-.opt.sel .rd{background:var(--forest)}
-.opt.ok{background:#e4f8cd}.opt.ok .rd{background:#4f8f2a;border-color:#4f8f2a}
-.opt.no{background:#fde4e0}.opt.no .rd{background:#c9503f;border-color:#c9503f}
+.qs{font-size:15px;color:var(--mute);margin:0 0 6px;min-height:20px}
+.opts{display:flex;flex-direction:column;gap:12px;margin:30px 0 26px}
+.opt{width:100%;padding:17px 18px;border-radius:22px;background:var(--card);font-size:19px;font-weight:600;text-align:center;letter-spacing:-.01em;transition:background .2s}
+.opt:active{background:#383b3d}
+.opt .rd{display:none}
+.opt.sel{background:#3a3d3f}
+.opt.ok{background:#2f4a2d;color:#c8f58c}
+.opt.no{background:#4d2c2a;color:#ff9d92}
 .qbtm{display:flex;justify-content:flex-end;align-items:center;gap:26px}
-.qbtm .bk{font-size:18px;font-weight:500}
-.next{background:var(--lime);border:2px solid #b4e579;border-radius:18px;padding:16px 36px;font-size:19px;font-weight:600}
-.next:disabled{opacity:.4}
+.qbtm .bk{font-size:18px;font-weight:500;color:var(--mute)}
+.next{background:#fff;color:var(--bg);border-radius:26px;padding:15px 38px;font-size:17px;font-weight:700}
+.next:disabled{opacity:.3}
 .score{font-size:64px;font-weight:800;letter-spacing:-.04em;margin:16px 0 4px}
-.wrong{margin:8px 0 20px;max-height:200px;overflow:auto}
-.wrong div{padding:10px 0;border-bottom:1px solid #eee;font-size:16px}
-.wrong small{display:block;color:#6a7a6c;margin-top:2px}
+.wrong{margin:8px 0 20px}
+.wrong div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
+.wrong small{display:block;color:var(--mute);margin-top:2px}
+.rex{margin:14px 0}.rex .en{font-size:19px;line-height:1.3}.rex .kr{font-size:14px;color:var(--mute);margin-top:3px}
+.rbtns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.rbtn{padding:15px;border-radius:22px;font-size:17px;font-weight:600;background:var(--card);color:#fff}
+.rbtn.good{background:#2f4a2d;color:#c8f58c}
 .empty{padding:30px 10px;text-align:center;color:var(--mute);line-height:1.6}
+
+/* ---------- bottom tabs (liquid glass) ---------- */
+#app{padding-bottom:calc(env(safe-area-inset-bottom) + 118px)}
+#app.cvpage{padding-bottom:calc(env(safe-area-inset-bottom) + 50px)}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.08);backdrop-filter:blur(22px) saturate(1.9) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.14),0 10px 32px rgba(0,0,0,.45)}
+#tabs{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:2px;padding:6px 8px;border-radius:999px}
+body[data-pg=chunk] #tabs{display:none}
+#tabs .tb{width:66px;height:46px;border-radius:999px;display:grid;place-items:center;color:rgba(255,255,255,.55);transition:background .25s,color .25s,transform .15s}
+#tabs .tb svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tabs .tb.on{color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.25)}
+#tabs .tb:active{transform:scale(.92)}
+#quiz{z-index:39}
+body[data-pg=quiz] #quiz{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+body[data-pg=quiz] #quiz .x{display:none}
+body:not([data-pg=quiz]) #quiz:not(.hidden) ~ #tabs, body.rv #tabs{display:none}
 </style>
 </head>
 <body>
@@ -166,6 +190,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 <filter id="soft" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs></svg>
 <div id="app"></div>
+<nav id="tabs" class="glass">
+  <a class="tb" data-t="home" href="#/" aria-label="홈"><svg viewBox="0 0 24 24"><path d="M4 11.2L12 4l8 7.2V19a1 1 0 01-1 1h-4.2v-5.6H9.2V20H5a1 1 0 01-1-1z"/></svg></a>
+  <a class="tb" data-t="quiz" href="#/quiz" aria-label="퀴즈"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.7a2.5 2.5 0 114.2 1.8c-.9.8-1.8 1.2-1.8 2.5M12 16.8v.01"/></svg></a>
+</nav>
+
 <div id="quiz" class="hidden"></div>
 
 <script src="chunks1.js"></script>
@@ -248,6 +277,7 @@ const TODAY = new URLSearchParams(location.search).get('date') || ymd(new Date()
 const N = CHUNKS.length;
 if (store.get('dv', 0) !== 3) { store.set('log', {}); store.set('picks', {}); store.set('dv', 3); }   // 청크 데이터가 바뀌면 id가 밀리므로 예전 기록은 한 번 초기화
 let level = store.get('level', 0);          // 0 = 전체 레벨
+if (level && !LEVELS[level]) { level = 0; store.set('level', 0); }   // 예전 버전에서 저장된 없는 레벨 값 보정
 let log = store.get('log', {});             // { 청크id: { d: 처음 배운 날, st: 복습 성공 횟수, due: 다음 복습일 또는 null } }
 let picks = store.get('picks', {});         // { '날짜|레벨': 청크id }
 const OFFS = [1, 3, 7, 14];                 // 학습일 기준 복습 시점 (일)
@@ -258,7 +288,7 @@ const saveLog = () => store.set('log', log);
 // 오늘의 청크: 선택한 레벨에서 아직 안 배운 것 중 가장 앞에 있는 것 (하루 1개, 그날은 고정)
 function pickToday(){
   const key = TODAY + '|' + level;
-  if (picks[key] !== undefined) return CHUNKS[picks[key]];
+  if (picks[key] !== undefined && CHUNKS[picks[key]]) return CHUNKS[picks[key]];
   const pool = CHUNKS.filter(c => !level || c.lv === level);
   if (!level) pool.sort((a, b) => a.lv - b.lv || a.id - b.id);        // 전체 레벨은 쉬운 것부터
   let c = pool.find(c => !log[c.id]);
@@ -284,6 +314,11 @@ function route(){
   scrollTo(0, 0);
   const [, page, arg] = location.hash.split('/');
   app.classList.toggle('cvpage', page === 'chunk');
+  document.body.dataset.pg = page || 'home';
+  const tabOf = page === 'quiz' ? 'quiz' : 'home';
+  document.querySelectorAll('#tabs .tb').forEach(b => b.classList.toggle('on', b.dataset.t === tabOf));
+  if (page === 'quiz') return startQuiz();                      // 퀴즈 탭: 들어올 때마다 새로 섞인 문제
+  $('#quiz').classList.add('hidden'); Q = null; R = null;
   if (page === 'cat') return viewCat(arg);
   if (page === 'chunk') return viewChunk(+arg);
   if (page === 'all') return viewAll();
@@ -365,27 +400,23 @@ function viewHome(){
       <svg class="bl" viewBox="0 0 200 200" aria-hidden="true">${CHARS[CHARMAP[c[0]]](i)}</svg>
       <div class="tx"><b>${c[1]}</b><small>${got} / ${all.length}</small></div></a>`;
   }).join('');
-  const lvItems = [[0, '전체 레벨', '모든 레벨에서 나와요']].concat(LEVELS.slice(1).map((L, i) => [i + 1, L.n + ' ' + L.t + ' · ' + L.c, L.d]));
+  const lvItems = [[0, '전체']].concat(LEVELS.slice(1).map((L, i) => [i + 1, L.t]));
   app.innerHTML = `
     <div class="top">
-      <h1>Hey</h1>
       <div class="right">
-        <button class="pill" id="lvbtn">${level ? LEVELS[level].n : '전체'} <span style="opacity:.4">⌄</span></button>
-        <button class="pill" id="qbtn">퀴즈</button>
+        <button class="pill" id="lvbtn">${level ? LEVELS[level].t : '전체'}<svg viewBox="0 0 24 24" style="width:14px;height:14px;opacity:.45;flex:none"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="menu hidden" id="menu">
-          ${lvItems.map(([v, a, b]) => `<button data-lv="${v}"><span class="ck">${level === v ? '✓' : ''}</span><span class="lvt"><b>${a}</b><small>${b}</small></span></button>`).join('')}
+          ${lvItems.map(([v, a]) => `<button data-lv="${v}"><span class="ck">${level === v ? '✓' : ''}</span><span class="lvt"><b>${a}</b></span></button>`).join('')}
         </div>
       </div>
     </div>
     <a class="today" href="#/chunk/${t.id}">
-      <div class="eyebrow">${LEVELS[t.lv].n} · ${tc[1]}</div>
+      <div class="eyebrow">${LEVELS[t.lv].t} · ${tc[1]}</div>
       <h2>${esc(t.p)}</h2>
       <p>${esc(t.ko)}</p>
     </a>
     ${due ? `<button class="today" id="rvbtn"><div class="eyebrow">Review</div><h2>복습 ${due}개</h2><p>한글 뜻만 보고 3초 안에 영어로 말해 보세요</p></button>` : ''}
-    <div class="sec"><h3>폴더</h3><span>${learnedList().length} / ${N} 배움</span></div>
     <div class="grid">${folders}</div>`;
-  $('#qbtn').onclick = startQuiz;
   $('#lvbtn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('hidden'); };
   document.querySelectorAll('#menu button').forEach(b => b.onclick = () => { level = +b.dataset.lv; store.set('level', level); location.reload(); });
   if ($('#rvbtn')) $('#rvbtn').onclick = startReview;
@@ -396,13 +427,13 @@ function rowHtml(c){
   return `<a class="row" href="#/chunk/${c.id}" style="text-decoration:none;color:inherit">
     <i class="dot" style="background:${CATCOLOR[cat[0]]}"></i>
     <div class="tx"><b>${esc(c.p)}</b><small>${esc(c.ko)}</small></div>
-    <span class="dt">${LEVELS[c.lv].n}${log[c.id] ? ' · ' + dl(c.id) : ''}</span></a>`;
+    <span class="dt">${LEVELS[c.lv].t}${log[c.id] ? ' · ' + dl(c.id) : ''}</span></a>`;
 }
 
 /* ---------- 전체 기록 ---------- */
 function viewAll(){
   const list = learnedList().sort((a, b) => log[a.id].d < log[b.id].d ? 1 : -1);
-  app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14">‹</a><span class="mono" style="opacity:.5">History</span><span style="width:46px"></span></div>
+  app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a><span class="mono" style="opacity:.5">History</span><span style="width:46px"></span></div>
     <div class="top" style="margin-top:0"><h1>지난 기록</h1></div>
     <div class="hist">${list.map(rowHtml).join('') || '<div class="empty">아직 배운 청크가 없어요</div>'}</div>`;
 }
@@ -414,11 +445,11 @@ function viewCat(id){
   const all = allC.filter(x => !catLv || x.lv === catLv);
   const got = allC.filter(x => log[x.id]);
   const rows = all.map(x => isViewable(x.id) ? rowHtml(x)
-    : `<div class="row lock"><i class="dot" style="background:#5d6063"></i><div class="tx"><b>아직 안 배운 청크</b><small>${LEVELS[x.lv].n}</small></div><span class="dt">잠김</span></div>`).join('');
-  app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14">‹</a><span style="width:46px"></span></div>
+    : `<div class="row lock"><i class="dot" style="background:#5d6063"></i><div class="tx"><b>아직 안 배운 청크</b><small>${LEVELS[x.lv].t}</small></div><span class="dt">잠김</span></div>`).join('');
+  app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a><span style="width:46px"></span></div>
     <div class="cathead"><svg viewBox="0 0 200 200" aria-hidden="true">${CHARS[CHARMAP[id]](9)}</svg>
       <div><h1>${c[1]}</h1><div class="ko">${c[2]} · ${got.length} / ${allC.length}</div></div></div>
-    <div class="chips">${[1, 2, 3, 4].map(v => `<button class="cv-btn ${catLv === v ? 'on' : ''}" data-v="${v}">${LEVELS[v].n}</button>`).join('')}</div>
+    <div class="chips">${[1, 2, 3, 4].map(v => `<button class="cv-btn ${catLv === v ? 'on' : ''}" data-v="${v}">${LEVELS[v].t}</button>`).join('')}</div>
     <div class="hist" style="margin-top:12px">${rows || '<div class="empty">이 레벨의 청크가 없어요</div>'}</div>`;
   document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { catLv = +b.dataset.v; viewCat(id); });
 }
@@ -442,10 +473,10 @@ function viewChunk(id){
   const qs = new URLSearchParams(location.search).get('sit'); if (qs) chunkSit[id] = qs;   // 화면 확인용: ?sit=travel
   const cur = () => chunkSit[id] || home;
   app.innerHTML = `<div class="cv-hero">
-      <a class="cv-back" href="#/" onclick="if(history.length>1){history.back();return false}">Back</a>
+      <a class="cv-back" href="#/" onclick="if(history.length>1){history.back();return false}" aria-label="뒤로"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a>
       <h1 class="cv-title">${esc(c.p)}</h1></div>
     <div class="cv-body">
-      <div class="cv-label">${dl(id) || LEVELS[c.lv].n}</div>
+      <div class="cv-label">${dl(id) || LEVELS[c.lv].t}</div>
       <div class="cv-big">${esc(c.ko)}</div>
       <div class="cv-acts"><button class="cv-btn" id="sp">듣기</button><button class="cv-btn ${saved.includes(id)?'on':''}" id="sv">${saved.includes(id)?'저장됨':'저장'}</button></div>
       ${c.sx ? `<div class="cv-acts" id="sits">${SITS.map(([k, n]) => `<button class="cv-btn ${cur() === k ? 'on' : ''}" data-s="${k}">${n}</button>`).join('')}</div>` : ''}
@@ -470,20 +501,28 @@ function viewChunk(id){
 /* ---------- 퀴즈 ---------- */
 let Q = null;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const firstW = k => k.toLowerCase().split(/\s+/)[0];
+function makeQ(c, pool){
+  const k = keyOf(c); if (k.length < 2) return null;
+  const re = new RegExp(reEsc(k), 'i');
+  const exs = c.ex.filter(e => re.test(e[0])); if (!exs.length) return null;
+  const ex = exs[Math.random() * exs.length | 0];
+  const m = ex[0].match(re);
+  const before = ex[0].slice(0, m.index), after = ex[0].slice(m.index + m[0].length);
+  const seen = new Set([k.toLowerCase()]), others = [];
+  for (const o of shuffle(pool.filter(x => x.id !== c.id))) {
+    const ok = keyOf(o), lk = ok.toLowerCase();
+    if (ok.length < 2 || seen.has(lk) || firstW(ok) === firstW(k) || re.test(ok) || new RegExp(reEsc(ok), 'i').test(ex[0])) continue;
+    seen.add(lk); others.push({ id: o.id, label: ok });
+    if (others.length === 3) break;
+  }
+  if (others.length < 3) return null;
+  return { c, before, after, ko: ex[1], ans: m[0], opts: shuffle([{ id: c.id, label: k }, ...others]) };
+}
 function startQuiz(){
-  const pool = shuffle(quizPool()).slice(0, 6);
-  const qs = pool.map((c, i) => {
-    const ex = c.ex[Math.random() * c.ex.length | 0];
-    const blank = ex[0].replace(new RegExp(keyOf(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '_____');
-    const useBlank = i % 2 === 1 && blank !== ex[0] && keyOf(c).length >= 4 && /[A-Za-z]/.test(blank.replace('_____', ''));
-    const others = shuffle(CHUNKS.filter(x => x.id !== c.id && x.cat !== c.cat)).slice(0, 2)
-      .concat(shuffle(CHUNKS.filter(x => x.id !== c.id && x.cat === c.cat)).slice(0, 1));
-    return {
-      c, opts: shuffle([c, ...others]),
-      title: useBlank ? blank : `“${c.ko}”`,
-      sub: useBlank ? ex[1] : '이 뜻을 가진 청크는?'
-    };
-  });
+  const all = shuffle(quizPool()), qs = [];
+  for (const c of all) { const q = makeQ(c, shuffle(CHUNKS.filter(x => x.lv === c.lv)).slice(0, 80)); if (q) qs.push(q); if (qs.length === 6) break; }
   Q = { qs, i: 0, picked: [], done: false };
   $('#quiz').classList.remove('hidden');
   renderQ();
@@ -497,39 +536,37 @@ function renderQ(){
       <div class="qtop"><div class="segs">${Q.qs.map(() => '<i class="on"></i>').join('')}</div><button class="x" onclick="closeQ()">✕</button></div>
       <div class="qn mono">Result</div>
       <div class="score">${right.length}<span style="font-size:30px;opacity:.4"> / ${Q.qs.length}</span></div>
-      <div class="qs">${wrong.length ? '다시 볼 청크' : '전부 맞혔어요! 🎉'}</div>
+      <div class="qs">${wrong.length ? '다시 볼 청크' : '전부 맞혔어요!'}</div>
       <div class="wrong">${wrong.map(q => `<div><b>${esc(q.c.p)}</b><small>${esc(q.c.ko)}</small></div>`).join('')}</div>
       <div class="qbtm"><button class="bk" onclick="startQuiz()">다시</button><button class="next" onclick="closeQ()">끝내기</button></div>
     </div></div>`;
     return;
   }
   const q = Q.qs[Q.i], p = Q.picked[Q.i], answered = p !== undefined;
+  const blank = answered ? `<span class="blank fill">${esc(q.ans)}</span>` : '<span class="blank"></span>';
   el.innerHTML = `<div class="qwrap"><div class="qcard">
     <div class="qtop"><div class="segs">${Q.qs.map((_, i) => `<i class="${i <= Q.i ? 'on' : ''}"></i>`).join('')}</div><button class="x" onclick="closeQ()">✕</button></div>
-    <div class="qn mono">Question ${String(Q.i + 1).padStart(2, '0')}</div>
-    <div class="qt">${esc(q.title)}</div>
-    <div class="qs">${esc(q.sub)}</div>
-    <div class="mono" style="color:#b2b4aa;margin-top:18px;font-size:13px">Select only one</div>
+    <div class="qn mono">Q${Q.i + 1} / ${Q.qs.length}</div>
+    <div class="qsent">${esc(q.before)}${blank}${esc(q.after)}</div>
+    <div class="qko">${esc(q.ko)}</div>
     <div class="opts">${q.opts.map(o => {
       let cls = '';
       if (answered) cls = o.id === q.c.id ? 'ok' : (o.id === p ? 'no' : '');
-      else if (o.id === p) cls = 'sel';
-      return `<button class="opt ${cls}" data-id="${o.id}"><span class="rd">${cls === 'ok' ? '✓' : cls === 'no' ? '✕' : ''}</span>${esc(o.p)}</button>`;
+      return `<button class="opt ${cls}" data-id="${o.id}">${esc(o.label)}</button>`;
     }).join('')}</div>
-    <div class="qbtm">${Q.i > 0 ? '<button class="bk" id="bk">Back</button>' : ''}<button class="next" id="nx" ${answered ? '' : 'disabled'}>${Q.i === Q.qs.length - 1 ? 'Finish' : 'Next'}</button></div>
+    <div class="qbtm"><button class="next" id="nx" ${answered ? '' : 'disabled'}>${Q.i === Q.qs.length - 1 ? 'Finish' : 'Next'}</button></div>
   </div></div>`;
   el.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (Q.picked[Q.i] !== undefined) return; Q.picked[Q.i] = +b.dataset.id; renderQ(); });
-  $('#nx').onclick = () => { Q.i++; renderQ(); };
-  $('#bk') && ($('#bk').onclick = () => { Q.i--; renderQ(); });
+  $('#nx').onclick = () => { Q.i++; renderQ(); el.scrollTop = 0; };
 }
-function closeQ(){ $('#quiz').classList.add('hidden'); Q = null; R = null; route(); }
+function closeQ(){ $('#quiz').classList.add('hidden'); Q = null; R = null; document.body.classList.remove('rv'); if (location.hash === '#/quiz') location.hash = '#/'; else route(); }
 
 /* ---------- 복습 (학습일 기준 1·3·7·14일 뒤) ---------- */
 let R = null;
 function startReview(){
   const ids = dueIds().slice(0, 10);
   if (!ids.length) return;
-  R = { ids, i: 0, show: false, hard: false, good: 0 };
+  R = { ids, i: 0, show: false, hard: false, good: 0 }; document.body.classList.add('rv');
   $('#quiz').classList.remove('hidden');
   renderR();
 }
@@ -572,6 +609,7 @@ function renderR(){
   if ($('#nx2')) $('#nx2').onclick = () => { R.i++; R.show = false; R.hard = false; renderR(); };
 }
 
+document.querySelector('#tabs [data-t=quiz]').addEventListener('click', () => { if (location.hash === '#/quiz') startQuiz(); });
 route();
 { const q = new URLSearchParams(location.search);       // 화면 확인용 바로가기
   if (q.get('autoq')) startQuiz();
