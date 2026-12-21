@@ -408,7 +408,7 @@ function viewAll(){
 }
 
 /* ---------- 카테고리 ---------- */
-let catLv = 0;
+let catLv = 1;
 function viewCat(id){
   const c = catOf(id), allC = CHUNKS.filter(x => x.cat === id);
   const all = allC.filter(x => !catLv || x.lv === catLv);
@@ -418,7 +418,7 @@ function viewCat(id){
   app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14">‹</a><span style="width:46px"></span></div>
     <div class="cathead"><svg viewBox="0 0 200 200" aria-hidden="true">${CHARS[CHARMAP[id]](9)}</svg>
       <div><h1>${c[1]}</h1><div class="ko">${c[2]} · ${got.length} / ${allC.length}</div></div></div>
-    <div class="chips">${LEVELS.map((_, v) => v).map(v => `<button class="cv-btn ${catLv === v ? 'on' : ''}" data-v="${v}">${v ? LEVELS[v].n : '전체'}</button>`).join('')}</div>
+    <div class="chips">${[1, 2, 3, 4].map(v => `<button class="cv-btn ${catLv === v ? 'on' : ''}" data-v="${v}">${LEVELS[v].n}</button>`).join('')}</div>
     <div class="hist" style="margin-top:12px">${rows || '<div class="empty">이 레벨의 청크가 없어요</div>'}</div>`;
   document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { catLv = +b.dataset.v; viewCat(id); });
 }
