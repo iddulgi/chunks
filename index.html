@@ -51,12 +51,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .sec span{color:var(--mute);font-size:12px}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-bottom:26px}
-.folder{position:relative;display:block;aspect-ratio:1/1.14;color:#fff;text-align:center}
+.folder{position:relative;display:block;color:#fff;text-align:center}
 .folder .bl{display:block;width:100%;height:auto;overflow:visible;animation:bob 4.8s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 90%}
 .folder .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--d)}
-.folder .tx{margin-top:-2px}
-.folder b{display:block;font-size:16px;letter-spacing:-.01em;font-weight:700}
+.folder .tx{margin-top:-2px;padding-bottom:10px}
+.folder b{display:block;font-size:17px;letter-spacing:-.01em;font-weight:700}
 .folder small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.04em}
+.cathead{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:28px;padding:8px 22px 8px 10px;margin-bottom:16px}
+.cathead svg{width:38%;flex:none;height:auto;overflow:visible}
+.cathead h1{margin:0;font-size:28px;letter-spacing:-.02em}.cathead .ko{color:var(--mute);font-size:13px;margin-top:5px;font-weight:600}
+.menu button{text-align:left}
+.menu .lvt b{display:block;font-size:16px;font-weight:600}.menu .lvt small{display:block;font-size:12px;opacity:.55;margin-top:1px;font-weight:400}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips .cv-btn{height:34px;padding:0 14px;font-size:13px}
+.rex{margin:14px 0}.rex .en{font-size:19px;line-height:1.3}.rex .kr{font-size:14px;color:#6a7a6c;margin-top:3px}
+.rbtns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.rbtn{padding:14px;border-radius:16px;font-size:17px;font-weight:600;border:2px solid #d6d8cf;color:var(--forest);background:#fff}
+.rbtn.good{background:var(--lime);border-color:#b4e579}
 @keyframes bob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 @media (prefers-reduced-motion:reduce){.folder .bl,.folder .eye{animation:none}}
@@ -162,6 +172,63 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 <script src="chunks2.js"></script>
 <script src="chunks3.js"></script>
 <script src="chunks4.js"></script>
+<script src="chunks5.js"></script>
+<script src="chunks6.js"></script>
+<script src="chunks7.js"></script>
+<script src="chunks8.js"></script>
+<!--GEN-->
+<script src="gen/biz1.js"></script>
+<script src="gen/biz1b.js"></script>
+<script src="gen/biz1c.js"></script>
+<script src="gen/biz2a.js"></script>
+<script src="gen/biz2b.js"></script>
+<script src="gen/biz2c.js"></script>
+<script src="gen/biz3a.js"></script>
+<script src="gen/biz3b.js"></script>
+<script src="gen/biz3c.js"></script>
+<script src="gen/biz3d.js"></script>
+<script src="gen/biz4a.js"></script>
+<script src="gen/biz4b.js"></script>
+<script src="gen/biz4c.js"></script>
+<script src="gen/daily1.js"></script>
+<script src="gen/daily2.js"></script>
+<script src="gen/daily2c.js"></script>
+<script src="gen/daily3a.js"></script>
+<script src="gen/daily3b.js"></script>
+<script src="gen/daily3d.js"></script>
+<script src="gen/daily4a.js"></script>
+<script src="gen/daily4b.js"></script>
+<script src="gen/daily4c.js"></script>
+<script src="gen/daily4d.js"></script>
+<script src="gen/react1.js"></script>
+<script src="gen/react1b.js"></script>
+<script src="gen/react1c.js"></script>
+<script src="gen/react2a.js"></script>
+<script src="gen/react2b.js"></script>
+<script src="gen/react2c.js"></script>
+<script src="gen/react3a.js"></script>
+<script src="gen/react3b.js"></script>
+<script src="gen/react3c.js"></script>
+<script src="gen/react3d.js"></script>
+<script src="gen/react3e.js"></script>
+<script src="gen/react4a.js"></script>
+<script src="gen/react4b.js"></script>
+<script src="gen/react4c.js"></script>
+<script src="gen/travel1.js"></script>
+<script src="gen/travel1c.js"></script>
+<script src="gen/travel2a.js"></script>
+<script src="gen/travel2b.js"></script>
+<script src="gen/travel2c.js"></script>
+<script src="gen/travel2d.js"></script>
+<script src="gen/travel3a.js"></script>
+<script src="gen/travel3b.js"></script>
+<script src="gen/travel3c.js"></script>
+<script src="gen/travel3d.js"></script>
+<script src="gen/travel4a.js"></script>
+<script src="gen/travel4b.js"></script>
+<script src="gen/travel4c.js"></script>
+<!--/GEN-->
+<script src="chunks_sx.js"></script>
 <script src="data.js"></script>
 <script>
 /* ---------- 상태 ---------- */
@@ -173,22 +240,41 @@ const store = {
 };
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 const toDay = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y, m-1, d) / 864e5 };
+const fromDay = n => { const t = new Date(n * 864e5); return t.getUTCFullYear() + '-' + String(t.getUTCMonth()+1).padStart(2,'0') + '-' + String(t.getUTCDate()).padStart(2,'0'); };
+const addDays = (s, n) => fromDay(toDay(s) + n);
+const fmt = s => { const [, m, d] = s.split('-').map(Number); return m + '월 ' + d + '일'; };
 
-let start = store.get('start', null);
-if (!start) { start = ymd(new Date()); store.set('start', start); }
-const startDay = toDay(start);
-const qDay = new URLSearchParams(location.search).get('day');   // 미리보기용: ?day=10
-const dayIndex = qDay !== null ? +qDay : Math.max(0, toDay(ymd(new Date())) - startDay);
+const TODAY = new URLSearchParams(location.search).get('date') || ymd(new Date());   // 미리보기: ?date=2026-12-30
 const N = CHUNKS.length;
-const chunkOfDay = i => CHUNKS[i % N];
-const learnedCount = Math.min(dayIndex + 1, N);
-const OPEN_PER_CAT = 5;                                          // 폴더마다 미리 열어 두는 개수
+if (store.get('dv', 0) !== 3) { store.set('log', {}); store.set('picks', {}); store.set('dv', 3); }   // 청크 데이터가 바뀌면 id가 밀리므로 예전 기록은 한 번 초기화
+let level = store.get('level', 0);          // 0 = 전체 레벨
+let log = store.get('log', {});             // { 청크id: { d: 처음 배운 날, st: 복습 성공 횟수, due: 다음 복습일 또는 null } }
+let picks = store.get('picks', {});         // { '날짜|레벨': 청크id }
+const OFFS = [1, 3, 7, 14];                 // 학습일 기준 복습 시점 (일)
+const OPEN_PER_CAT = 5;                     // 폴더마다 미리 열어 두는 개수
 const catRank = {}; { const n = {}; CHUNKS.forEach(c => { catRank[c.id] = n[c.cat] = (n[c.cat] || 0) + 1; }); }
-const isLearned = id => id < learnedCount || catRank[id] <= OPEN_PER_CAT;
-const learned = CHUNKS.filter(c => isLearned(c.id));             // 열려 있는 것
-const dayOf = id => id;
-const dl = id => id < learnedCount ? dateOfDay(id) : '미리 열림';                                          // id가 곧 배운 날(0일차~)
-const dateOfDay = i => { const t = new Date((startDay + i) * 864e5); return (t.getUTCMonth()+1) + '월 ' + t.getUTCDate() + '일'; };
+const saveLog = () => store.set('log', log);
+
+// 오늘의 청크: 선택한 레벨에서 아직 안 배운 것 중 가장 앞에 있는 것 (하루 1개, 그날은 고정)
+function pickToday(){
+  const key = TODAY + '|' + level;
+  if (picks[key] !== undefined) return CHUNKS[picks[key]];
+  const pool = CHUNKS.filter(c => !level || c.lv === level);
+  if (!level) pool.sort((a, b) => a.lv - b.lv || a.id - b.id);        // 전체 레벨은 쉬운 것부터
+  let c = pool.find(c => !log[c.id]);
+  if (!c) c = pool.slice().sort((a, b) => (log[a.id]?.d || '') < (log[b.id]?.d || '') ? -1 : 1)[0] || CHUNKS[0];
+  picks[key] = c.id; store.set('picks', picks);
+  return c;
+}
+const todayChunk = pickToday();
+const isViewable = () => true;                                       // 모든 청크는 처음부터 볼 수 있어요
+const inQuiz = id => !!log[id] || catRank[id] <= OPEN_PER_CAT || id === todayChunk.id;   // 퀴즈는 배운 것 + 오늘 것 + 폴더별 앞 5개
+const isLearned = id => !!log[id];
+const learn = id => { if (!log[id]) { log[id] = { d: TODAY, st: 0, due: addDays(TODAY, OFFS[0]) }; saveLog(); } };
+const dl = id => log[id] ? fmt(log[id].d) : '';
+const learnedList = () => CHUNKS.filter(c => log[c.id]);
+const quizPool = () => CHUNKS.filter(c => inQuiz(c.id));
+const dueIds = () => Object.keys(log).map(Number).filter(id => log[id].due && log[id].due <= TODAY).sort((a, b) => log[a].due < log[b].due ? -1 : 1);
 const catOf = id => CATS.find(c => c[0] === id);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const keyOf = c => c.p.split('~')[0].trim();
@@ -211,6 +297,8 @@ const grad = (id, a, b, c) => `<radialGradient id="${id}" cx=".34" cy=".28" r=".
 const fur = (d, id, f = 'fur') => `<path d="${d}" fill="url(#${id})" filter="url(#${f})"/>`;
 const shadow = `<ellipse cx="100" cy="183" rx="74" ry="7" fill="#000" opacity=".5" filter="url(#soft)"/>`;
 const oval = (x, y, rx = 6, ry = 10) => `<ellipse class="eye" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#111"/><ellipse cx="${x - rx * .3}" cy="${y - ry * .45}" rx="${rx * .28}" ry="${ry * .2}" fill="#fff" opacity=".55"/>`;
+const CATCOLOR = { daily:'#4aa3ff', travel:'#a8e84e', biz:'#ffbb35', react:'#ff49bd' };
+const CHARMAP = { daily: 0, travel: 1, biz: 2, react: 3 };
 const BODY = {
   cloud: 'M20,150 C14,118 40,92 72,96 C84,80 118,78 132,98 C160,92 186,116 180,150 C178,172 158,180 100,180 C50,180 24,174 20,150Z',
   dome: 'M26,160 C20,110 56,84 100,84 C146,84 182,112 176,160 C174,176 150,180 100,180 C54,180 28,176 26,160Z',
@@ -269,60 +357,70 @@ const CHARS = [
     <path d="M94,152 Q100,158 106,152" stroke="#0d4b57" stroke-width="3" fill="none" stroke-linecap="round"/>`,
 ];
 function viewHome(){
-  const t = chunkOfDay(dayIndex), tc = catOf(t.cat);
-  const folders = CATS.map(c => {
+  const t = todayChunk, tc = catOf(t.cat), due = dueIds().length;
+  const folders = CATS.map((c, i) => {
     const all = CHUNKS.filter(x => x.cat === c[0]);
-    const got = all.filter(x => isLearned(x.id)).length;
-    const cnt = `${got} / ${all.length}`;
-    if (viewMode === 'list') return `<a class="lrow" href="#/cat/${c[0]}" style="background:${c[3]}"><div class="tx"><b>${c[1]} · ${c[2]}</b><small>${cnt}</small></div></a>`;
-    const i = CATS.indexOf(c);
+    const got = all.filter(x => log[x.id]).length;
     return `<a class="folder" href="#/cat/${c[0]}" style="--d:${-i * .6}s">
-      <svg class="bl" viewBox="0 0 200 200" aria-hidden="true">${CHARS[i](i)}</svg>
-      <div class="tx"><b>${c[1]}</b><small>${cnt}</small></div></a>`;
+      <svg class="bl" viewBox="0 0 200 200" aria-hidden="true">${CHARS[CHARMAP[c[0]]](i)}</svg>
+      <div class="tx"><b>${c[1]}</b><small>${got} / ${all.length}</small></div></a>`;
   }).join('');
+  const lvItems = [[0, '전체 레벨', '모든 레벨에서 나와요']].concat(LEVELS.slice(1).map((L, i) => [i + 1, L.n + ' ' + L.t + ' · ' + L.c, L.d]));
   app.innerHTML = `
     <div class="top">
       <h1>Hey</h1>
       <div class="right">
+        <button class="pill" id="lvbtn">${level ? LEVELS[level].n : '전체'} <span style="opacity:.4">⌄</span></button>
         <button class="pill" id="qbtn">퀴즈</button>
-        
+        <div class="menu hidden" id="menu">
+          ${lvItems.map(([v, a, b]) => `<button data-lv="${v}"><span class="ck">${level === v ? '✓' : ''}</span><span class="lvt"><b>${a}</b><small>${b}</small></span></button>`).join('')}
+        </div>
       </div>
     </div>
     <a class="today" href="#/chunk/${t.id}">
-      <div class="eyebrow">Day ${dayIndex + 1} · ${tc[1]}</div>
+      <div class="eyebrow">${LEVELS[t.lv].n} · ${tc[1]}</div>
       <h2>${esc(t.p)}</h2>
       <p>${esc(t.ko)}</p>
     </a>
-    <div class="sec"><h3>폴더</h3><span>${learned.length} / ${N} 열림</span></div>
-    <div class="grid ${viewMode}">${folders}</div>`;
+    ${due ? `<button class="today" id="rvbtn"><div class="eyebrow">Review</div><h2>복습 ${due}개</h2><p>한글 뜻만 보고 3초 안에 영어로 말해 보세요</p></button>` : ''}
+    <div class="sec"><h3>폴더</h3><span>${learnedList().length} / ${N} 배움</span></div>
+    <div class="grid">${folders}</div>`;
   $('#qbtn').onclick = startQuiz;
+  $('#lvbtn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('hidden'); };
+  document.querySelectorAll('#menu button').forEach(b => b.onclick = () => { level = +b.dataset.lv; store.set('level', level); location.reload(); });
+  if ($('#rvbtn')) $('#rvbtn').onclick = startReview;
+  app.onclick = e => { if (!e.target.closest('#lvbtn,#menu')) $('#menu')?.classList.add('hidden'); };
 }
 function rowHtml(c){
   const cat = catOf(c.cat);
   return `<a class="row" href="#/chunk/${c.id}" style="text-decoration:none;color:inherit">
-    <i class="dot" style="background:${cat[3]}"></i>
+    <i class="dot" style="background:${CATCOLOR[cat[0]]}"></i>
     <div class="tx"><b>${esc(c.p)}</b><small>${esc(c.ko)}</small></div>
-    <span class="dt">${dl(c.id)}</span></a>`;
+    <span class="dt">${LEVELS[c.lv].n}${log[c.id] ? ' · ' + dl(c.id) : ''}</span></a>`;
 }
 
 /* ---------- 전체 기록 ---------- */
 function viewAll(){
+  const list = learnedList().sort((a, b) => log[a.id].d < log[b.id].d ? 1 : -1);
   app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14">‹</a><span class="mono" style="opacity:.5">History</span><span style="width:46px"></span></div>
     <div class="top" style="margin-top:0"><h1>지난 기록</h1></div>
-    <div class="hist">${learned.slice().reverse().map(rowHtml).join('')}</div>`;
+    <div class="hist">${list.map(rowHtml).join('') || '<div class="empty">아직 배운 청크가 없어요</div>'}</div>`;
 }
 
 /* ---------- 카테고리 ---------- */
+let catLv = 0;
 function viewCat(id){
-  const c = catOf(id), all = CHUNKS.filter(x => x.cat === id);
-  const got = all.filter(x => isLearned(x.id));
-  const rows = all.map(x => isLearned(x.id) ? rowHtml(x)
-    : `<div class="row lock"><i class="dot" style="background:#ddd"></i><div class="tx"><b>아직 안 배운 청크</b><small>곧 만나요</small></div><span class="dt">잠김</span></div>`).join('');
+  const c = catOf(id), allC = CHUNKS.filter(x => x.cat === id);
+  const all = allC.filter(x => !catLv || x.lv === catLv);
+  const got = allC.filter(x => log[x.id]);
+  const rows = all.map(x => isViewable(x.id) ? rowHtml(x)
+    : `<div class="row lock"><i class="dot" style="background:#5d6063"></i><div class="tx"><b>아직 안 배운 청크</b><small>${LEVELS[x.lv].n}</small></div><span class="dt">잠김</span></div>`).join('');
   app.innerHTML = `<div class="nav"><a class="back" href="#/" style="display:grid;place-items:center;text-decoration:none;color:#161a14">‹</a><span style="width:46px"></span></div>
-    <div class="hero" style="background:${c[3]};min-height:150px">
-      <div><div class="eyebrow">${c[2]}</div><h1>${c[1]}</h1></div>
-      <div class="ko">${got.length} / ${all.length} 배웠어요</div></div>
-    <div class="hist" style="margin-top:16px">${rows}</div>`;
+    <div class="cathead"><svg viewBox="0 0 200 200" aria-hidden="true">${CHARS[CHARMAP[id]](9)}</svg>
+      <div><h1>${c[1]}</h1><div class="ko">${c[2]} · ${got.length} / ${allC.length}</div></div></div>
+    <div class="chips">${LEVELS.map((_, v) => v).map(v => `<button class="cv-btn ${catLv === v ? 'on' : ''}" data-v="${v}">${v ? LEVELS[v].n : '전체'}</button>`).join('')}</div>
+    <div class="hist" style="margin-top:12px">${rows || '<div class="empty">이 레벨의 청크가 없어요</div>'}</div>`;
+  document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { catLv = +b.dataset.v; viewCat(id); });
 }
 
 /* ---------- 청크 상세 ---------- */
@@ -332,35 +430,52 @@ function speak(t){
   const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9;
   speechSynthesis.speak(u);
 }
+const SITS = [['daily', '일상'], ['travel', '여행'], ['biz', '비즈니스']];
+const chunkSit = {};
 function viewChunk(id){
   const c = CHUNKS[id];
-  if (!c || !isLearned(id)) { location.hash = '#/'; return; }
-  const cat = catOf(c.cat);
+  if (!c || !isViewable(id)) { location.hash = '#/'; return; }
+  if (id === todayChunk.id) learn(id);            // 오늘의 청크를 열어 본 순간부터 복습 일정이 시작돼요
   const saved = store.get('saved', []);
+  const home = ['daily', 'travel', 'biz'].includes(c.cat) ? c.cat : 'daily';
+  const sitEx = s => c.sx?.[s] || (s === home ? c.ex : c.ex);
+  const qs = new URLSearchParams(location.search).get('sit'); if (qs) chunkSit[id] = qs;   // 화면 확인용: ?sit=travel
+  const cur = () => chunkSit[id] || home;
   app.innerHTML = `<div class="cv-hero">
       <a class="cv-back" href="#/" onclick="if(history.length>1){history.back();return false}">Back</a>
       <h1 class="cv-title">${esc(c.p)}</h1></div>
     <div class="cv-body">
-      <div class="cv-label">${dl(id)}</div>
+      <div class="cv-label">${dl(id) || LEVELS[c.lv].n}</div>
       <div class="cv-big">${esc(c.ko)}</div>
       <div class="cv-acts"><button class="cv-btn" id="sp">듣기</button><button class="cv-btn ${saved.includes(id)?'on':''}" id="sv">${saved.includes(id)?'저장됨':'저장'}</button></div>
-      ${c.ex.map((e,i) => `<button class="cv-ex"><h4>Example 0${i+1}</h4><div class="en">${esc(e[0])}</div><div class="kr">${esc(e[1])}</div></button>`).join('')}
+      ${c.sx ? `<div class="cv-acts" id="sits">${SITS.map(([k, n]) => `<button class="cv-btn ${cur() === k ? 'on' : ''}" data-s="${k}">${n}</button>`).join('')}</div>` : ''}
+      <div id="exs"></div>
       ${c.tip ? `<div class="cv-ex"><h4>Tip</h4><div class="kr" style="margin:0">${esc(c.tip)}</div></div>` : ''}
     </div>`;
-  $('#sp').onclick = () => speak(c.ex.map(e => e[0]).join(' ... '));
+  const draw = () => {
+    const ex = sitEx(cur());
+    $('#exs').innerHTML = ex.map((e, i) => `<button class="cv-ex"><h4>Example 0${i + 1}</h4><div class="en">${esc(e[0])}</div><div class="kr">${esc(e[1])}</div></button>`).join('');
+    document.querySelectorAll('#exs .cv-ex').forEach((b, i) => b.onclick = () => speak(ex[i][0]));
+  };
+  draw();
+  document.querySelectorAll('#sits button').forEach(b => b.onclick = () => {
+    chunkSit[id] = b.dataset.s;
+    document.querySelectorAll('#sits button').forEach(x => x.classList.toggle('on', x === b));
+    draw();
+  });
+  $('#sp').onclick = () => speak(sitEx(cur()).map(e => e[0]).join(' ... '));
   $('#sv').onclick = () => { const s = store.get('saved', []); const i = s.indexOf(id); i < 0 ? s.push(id) : s.splice(i, 1); store.set('saved', s); viewChunk(id); };
-  document.querySelectorAll('.cv-ex').forEach((b, i) => { if (c.ex[i]) b.onclick = () => speak(c.ex[i][0]); });
 }
 
 /* ---------- 퀴즈 ---------- */
 let Q = null;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function startQuiz(){
-  const pool = shuffle(learned).slice(0, 6);
+  const pool = shuffle(quizPool()).slice(0, 6);
   const qs = pool.map((c, i) => {
     const ex = c.ex[Math.random() * c.ex.length | 0];
     const blank = ex[0].replace(new RegExp(keyOf(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '_____');
-    const useBlank = i % 2 === 1 && blank !== ex[0] && /[A-Za-z]/.test(blank.replace('_____', ''));
+    const useBlank = i % 2 === 1 && blank !== ex[0] && keyOf(c).length >= 4 && /[A-Za-z]/.test(blank.replace('_____', ''));
     const others = shuffle(CHUNKS.filter(x => x.id !== c.id && x.cat !== c.cat)).slice(0, 2)
       .concat(shuffle(CHUNKS.filter(x => x.id !== c.id && x.cat === c.cat)).slice(0, 1));
     return {
@@ -407,10 +522,62 @@ function renderQ(){
   $('#nx').onclick = () => { Q.i++; renderQ(); };
   $('#bk') && ($('#bk').onclick = () => { Q.i--; renderQ(); });
 }
-function closeQ(){ $('#quiz').classList.add('hidden'); Q = null; }
+function closeQ(){ $('#quiz').classList.add('hidden'); Q = null; R = null; route(); }
+
+/* ---------- 복습 (학습일 기준 1·3·7·14일 뒤) ---------- */
+let R = null;
+function startReview(){
+  const ids = dueIds().slice(0, 10);
+  if (!ids.length) return;
+  R = { ids, i: 0, show: false, hard: false, good: 0 };
+  $('#quiz').classList.remove('hidden');
+  renderR();
+}
+function rate(kind){
+  const id = R.ids[R.i], e = log[id];
+  if (kind === 'good') {
+    e.st += 1; R.good++;
+    e.due = e.st >= OFFS.length ? null : (a => a < addDays(TODAY, 1) ? addDays(TODAY, 1) : a)(addDays(e.d, OFFS[e.st]));
+  } else if (kind === 'unsure') {
+    e.due = addDays(TODAY, 1);
+  } else {
+    e.st = 0; e.due = addDays(TODAY, 1);
+    saveLog(); R.hard = true; renderR(); return;      // 모르겠음: 바로 예문까지 펼쳐서 학습
+  }
+  saveLog(); R.i++; R.show = false; R.hard = false; renderR();
+}
+function renderR(){
+  const el = $('#quiz');
+  const segs = `<div class="segs">${R.ids.map((_, i) => `<i class="${i <= R.i ? 'on' : ''}"></i>`).join('')}</div><button class="x" onclick="closeQ()">✕</button>`;
+  if (R.i >= R.ids.length) {
+    el.innerHTML = `<div class="qwrap"><div class="qcard">
+      <div class="qtop">${segs}</div><div class="qn mono">Review done</div>
+      <div class="score">${R.good}<span style="font-size:30px;opacity:.4"> / ${R.ids.length}</span></div>
+      <div class="qs">${R.good === R.ids.length ? '전부 바로 나왔어요!' : '헷갈린 건 내일 다시 나와요'}</div>
+      <div class="qbtm" style="margin-top:30px"><button class="next" onclick="closeQ()">끝내기</button></div></div></div>`;
+    return;
+  }
+  const c = CHUNKS[R.ids[R.i]];
+  let body;
+  if (!R.show) body = `<div class="qt">“${esc(c.ko)}”</div><div class="qs">3초 안에 영어로 말해 보세요</div>
+    <div class="qbtm" style="margin-top:40px"><button class="next" id="rv">정답 보기</button></div>`;
+  else if (!R.hard) body = `<div class="qt">${esc(c.p)}</div><div class="rex"><div class="en">${esc(c.ex[0][0])}</div><div class="kr">${esc(c.ex[0][1])}</div></div>
+    <div class="rbtns"><button class="rbtn good" onclick="rate('good')">바로 나옴</button><button class="rbtn" onclick="rate('unsure')">헷갈림</button><button class="rbtn" onclick="rate('no')">모르겠음</button></div>`;
+  else body = `<div class="qt">${esc(c.p)}</div>${c.ex.map(e => `<div class="rex"><div class="en">${esc(e[0])}</div><div class="kr">${esc(e[1])}</div></div>`).join('')}
+    <div class="qbtm" style="margin-top:18px"><button class="bk" id="hs">듣기</button><button class="next" id="nx2">다음</button></div>`;
+  el.innerHTML = `<div class="qwrap"><div class="qcard"><div class="qtop">${segs}</div>
+    <div class="qn mono">Review ${String(R.i + 1).padStart(2, '0')}</div>${body}</div></div>`;
+  if ($('#rv')) $('#rv').onclick = () => { R.show = true; renderR(); speak(c.ex[0][0]); };
+  if ($('#hs')) $('#hs').onclick = () => speak(c.ex.map(e => e[0]).join(' ... '));
+  if ($('#nx2')) $('#nx2').onclick = () => { R.i++; R.show = false; R.hard = false; renderR(); };
+}
 
 route();
-if (new URLSearchParams(location.search).get('autoq')) startQuiz();
+{ const q = new URLSearchParams(location.search);       // 화면 확인용 바로가기
+  if (q.get('autoq')) startQuiz();
+  if (q.get('auto') === 'review') startReview();
+  if (q.get('auto') === 'reveal') { startReview(); R.show = true; renderR(); }
+  if (q.get('auto') === 'menu') $('#lvbtn')?.click(); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
