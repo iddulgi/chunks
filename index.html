@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-bottom:26px}
 .folder{position:relative;display:block;color:#fff;text-align:center}
-.folder .bl{display:block;width:100%;height:auto;overflow:visible;animation:bob 2.2s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 90%}
+.folder .bl{display:block;width:74%;margin:14px auto 10px;height:auto;overflow:visible}
 .folder .eye{transform-box:fill-box;transform-origin:center;animation:blink 3s infinite;animation-delay:var(--d)}
 .folder .tx{margin-top:-2px;padding-bottom:10px}
 .folder b{display:block;font-size:17px;letter-spacing:-.01em;font-weight:700}
@@ -181,6 +181,13 @@ body[data-pg=chunk] #tabs{display:none}
 body[data-pg=quiz] #quiz{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
 body[data-pg=quiz] #quiz .x{display:none}
 body:not([data-pg=quiz]) #quiz:not(.hidden) ~ #tabs, body.rv #tabs{display:none}
+/* characters (Headspace-style shapes) */
+.ch *{transform-box:fill-box;transform-origin:center}
+.ch-daily .all{transform-origin:50% 100%;animation:lb 2.4s ease-in-out infinite}@keyframes lb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}.ch-daily .p1{animation:lw 2.4s ease-in-out infinite}.ch-daily .p2{animation:lw 2.4s ease-in-out infinite;animation-delay:-.5s}.ch-daily .p3{animation:lw 2.4s ease-in-out infinite;animation-delay:-1s}@keyframes lw{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}.ch-daily .face{animation:lf 2.4s ease-in-out infinite}@keyframes lf{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}.ch-daily .ey{animation:le 4.8s infinite}@keyframes le{0%,40%,100%{transform:scaleY(1)}46%{transform:scaleY(-.9)}58%{transform:scaleY(-.9)}64%{transform:scaleY(1)}}
+.ch-travel .all{transform-origin:50% 100%;animation:bb 2.8s ease-in-out infinite}@keyframes bb{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.97,1.05) rotate(-2deg)}50%{transform:scale(1.04,.96) rotate(0)}75%{transform:scale(.99,1.02) rotate(2deg)}}.ch-travel .pl{animation:bl 3.4s ease-in-out infinite}@keyframes bl{0%,12%{transform:translate(0,0)}22%,42%{transform:translate(-7px,-2px)}52%,72%{transform:translate(8px,3px)}82%,100%{transform:translate(0,0)}}.ch-travel .pr{animation:br 3.4s ease-in-out infinite}@keyframes br{0%,12%{transform:translate(0,0)}22%,42%{transform:translate(-9px,-3px)}52%,72%{transform:translate(6px,2px)}82%,100%{transform:translate(0,0)}}.ch-travel .er{animation:bt 2.8s ease-in-out infinite}@keyframes bt{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-30deg)}}.ch-travel .el{animation:bk 4.5s infinite}@keyframes bk{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.ch-biz .all{transform-origin:50% 100%;animation:cb 2.4s ease-in-out infinite}@keyframes cb{0%,100%{transform:translateY(0) scale(1,1)}22%{transform:translateY(-13px) scale(.96,1.06)}44%{transform:translateY(0) scale(1.06,.93)}62%{transform:translateY(-4px) scale(.99,1.02)}80%{transform:translateY(0) scale(1,1)}}.ch-biz .pu{animation:cl 4.8s ease-in-out infinite}@keyframes cl{0%,8%{transform:translate(0,0)}18%,32%{transform:translate(-10px,-1px)}42%,56%{transform:translate(8px,-7px)}66%,80%{transform:translate(9px,6px)}90%,100%{transform:translate(0,0)}}.ch-biz .ew{animation:ck 3.6s infinite}@keyframes ck{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}}
+.ch-react .all{transform-origin:50% 100%;animation:pb 2.6s ease-in-out infinite}@keyframes pb{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(1.09,1.09) rotate(-3deg)}55%{transform:scale(.97,.96) rotate(0)}80%{transform:scale(1.05,1.05) rotate(3deg)}}.ch-react .lb1,.ch-react .lb4{animation:pl 2.6s ease-in-out infinite}.ch-react .lb2,.ch-react .lb3{animation:pl 2.6s ease-in-out infinite;animation-delay:-1.3s}@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}.ch-react .fc{animation:pf 2.6s ease-in-out infinite}@keyframes pf{0%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}55%{transform:translateY(2px)}}.ch-react .sm{animation:ps 2.6s ease-in-out infinite}@keyframes ps{0%,100%{transform:scale(1,1)}30%{transform:scale(1.3,1.5)}}
+@media (prefers-reduced-motion:reduce){.ch,.ch *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -332,7 +339,7 @@ const grad = (id, a, b, c) => `<radialGradient id="${id}" cx=".34" cy=".28" r=".
 const fur = (d, id, f = 'fur') => `<path d="${d}" fill="url(#${id})" filter="url(#${f})"/>`;
 const shadow = `<ellipse cx="100" cy="183" rx="74" ry="7" fill="#000" opacity=".5" filter="url(#soft)"/>`;
 const oval = (x, y, rx = 6, ry = 10) => `<ellipse class="eye" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#111"/><ellipse cx="${x - rx * .3}" cy="${y - ry * .45}" rx="${rx * .28}" ry="${ry * .2}" fill="#fff" opacity=".55"/>`;
-const CATCOLOR = { daily:'#4aa3ff', travel:'#a8e84e', biz:'#ffbb35', react:'#ff49bd' };
+const CATCOLOR = { daily:'#3d9cf6', travel:'#2c8a4b', biz:'#9560c4', react:'#ee7bb5' };
 const CHARMAP = { daily: 0, travel: 1, biz: 2, react: 3 };
 const BODY = {
   cloud: 'M20,150 C14,118 40,92 72,96 C84,80 118,78 132,98 C160,92 186,116 180,150 C178,172 158,180 100,180 C50,180 24,174 20,150Z',
@@ -344,52 +351,25 @@ const BODY = {
   squat: 'M20,158 C14,120 40,96 70,100 C80,86 120,86 130,100 C162,96 186,120 180,158 C178,176 150,180 100,180 C50,180 22,176 20,158Z',
 };
 const CHARS = [
-  // 일상: 파란 구름 + 베레모
-  i => `<defs>${grad('c'+i,'#74d2ff','#1f95ff','#0a58d8')}${grad('b'+i,'#3a3a3e','#1a1a1d','#0a0a0b')}</defs>${shadow}
-    ${fur(BODY.cloud,'c'+i)}${oval(84,132)}${oval(122,132)}
-    <g transform="rotate(-10 72 84)">${`<ellipse cx="72" cy="86" rx="52" ry="22" fill="url(#b${i})" filter="url(#furd)"/>`}<circle cx="58" cy="58" r="10" fill="url(#b${i})" filter="url(#furd)"/></g>`,
-  // 여행: 초록 개구리
-  i => `<defs>${grad('c'+i,'#dcff82','#a8e84e','#6db83a')}</defs>${shadow}
-    ${fur(BODY.dome,'c'+i)}<circle cx="66" cy="96" r="25" fill="url(#c${i})" filter="url(#fur)"/><circle cx="134" cy="94" r="25" fill="url(#c${i})" filter="url(#fur)"/>
-    <circle cx="68" cy="94" r="18" fill="#fff"/><circle cx="132" cy="92" r="18" fill="#fff"/>
-    <circle class="eye" cx="72" cy="95" r="10" fill="#111"/><circle class="eye" cx="127" cy="93" r="10" fill="#111"/><circle cx="75" cy="91" r="3" fill="#fff"/><circle cx="124" cy="89" r="3" fill="#fff"/>`,
-  // 회사: 노란 세모 + 동그란 안경
-  i => `<defs>${grad('c'+i,'#ffe27a','#ffbb35','#ee931c')}</defs>${shadow}
-    ${fur(BODY.tri,'c'+i)}
-    <g fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"><circle cx="76" cy="132" r="21"/><circle cx="124" cy="132" r="21"/><path d="M97,130 Q100,126 103,130M55,128 L44,125M145,128 L156,125"/></g>
-    <g class="eye" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"><path d="M67,134 Q76,142 85,134M115,134 Q124,142 133,134"/></g>`,
-  // 감정: 핑크 하트 + 선글라스
-  i => `<defs>${grad('c'+i,'#ff8fdc','#ff3fb4','#c5147c')}</defs>${shadow}
-    ${fur(BODY.heart,'c'+i)}
-    <g fill="#141414" stroke="#141414"><circle cx="78" cy="128" r="17"/><circle cx="124" cy="128" r="17"/></g><path d="M94,126 Q101,121 108,126M62,124 L46,120M140,124 L156,120" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="121" rx="5" ry="2.5" fill="#fff" opacity=".35"/><ellipse cx="118" cy="121" rx="5" ry="2.5" fill="#fff" opacity=".35"/>`,
-  // 친구: 주황 고양이
-  i => `<defs>${grad('c'+i,'#ffc191','#ff8745','#d9561f')}</defs>${shadow}
-    ${fur('M42,104 L48,56 Q52,46 62,54 L92,84Z','c'+i)}${fur('M158,104 L152,56 Q148,46 138,54 L108,84Z','c'+i)}
-    <path d="M54,92 L56,68 L74,84Z M146,92 L144,68 L126,84Z" fill="#ff9aa0" opacity=".7"/>
-    ${fur(BODY.round,'c'+i)}${oval(78,130)}${oval(122,130)}
-    <ellipse cx="60" cy="148" rx="10" ry="5.5" fill="#ff5f6d" opacity=".5"/><ellipse cx="140" cy="148" rx="10" ry="5.5" fill="#ff5f6d" opacity=".5"/>
-    <path d="M92,146 Q96,153 100,146 Q104,153 108,146" stroke="#2a1208" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-  // 의견: 보라 + 전구 안테나
-  i => `<defs>${grad('c'+i,'#dcc4ff','#9a70ff','#5f3bc9')}${grad('y'+i,'#fff7a8','#ffe14d','#ffb41f')}</defs>${shadow}
-    <path d="M100,86 L100,52" stroke="#4a2f9a" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="42" r="14" fill="url(#y${i})" filter="url(#fur)"/>
-    ${fur(BODY.bean,'c'+i)}
-    <circle class="eye" cx="82" cy="128" r="8.5" fill="#111"/><circle class="eye" cx="118" cy="128" r="8.5" fill="#111"/><circle cx="85" cy="124.5" r="2.6" fill="#fff"/><circle cx="121" cy="124.5" r="2.6" fill="#fff"/>
-    <ellipse cx="100" cy="148" rx="4.5" ry="5.5" fill="#2a1558"/>`,
-  // 음식: 코랄 + 요리사 모자
-  i => `<defs>${grad('c'+i,'#ffb0a0','#ff6d5e','#c8403d')}${grad('w'+i,'#ffffff','#f1f1f3','#c9cad0')}</defs>${shadow}
-    ${fur(BODY.round,'c'+i)}
-    <circle cx="68" cy="58" r="20" fill="url(#w${i})" filter="url(#fur)"/><circle cx="132" cy="58" r="20" fill="url(#w${i})" filter="url(#fur)"/><circle cx="100" cy="46" r="25" fill="url(#w${i})" filter="url(#fur)"/>
-    <rect x="58" y="62" width="84" height="26" rx="10" fill="url(#w${i})" filter="url(#fur)"/>
-    <g class="eye" fill="none" stroke="#1a0b0b" stroke-width="4" stroke-linecap="round"><path d="M68,132 Q77,121 86,132M114,132 Q123,121 132,132"/></g>
-    <ellipse cx="62" cy="146" rx="10" ry="5.5" fill="#fff" opacity=".35"/><ellipse cx="138" cy="146" rx="10" ry="5.5" fill="#fff" opacity=".35"/>
-    <path d="M92,144 Q100,155 108,144Z" fill="#7a1f1f"/>`,
-  // 부탁: 청록 + 데이지 꽃
-  i => `<defs>${grad('c'+i,'#a6f6e6','#47d4c2','#1b8ea3')}${grad('w'+i,'#ffffff','#f4f4f6','#cfd0d6')}</defs>${shadow}
-    ${fur(BODY.squat,'c'+i)}
-    <g transform="translate(60 92)">${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-12" rx="7" ry="10" fill="url(#w${i})" transform="rotate(${a})"/>`).join('')}<circle r="7" fill="#ffd23d"/></g>
-    <ellipse class="eye" cx="80" cy="134" rx="10" ry="13" fill="#111"/><ellipse class="eye" cx="120" cy="134" rx="10" ry="13" fill="#111"/>
-    <circle cx="84" cy="128" r="4.5" fill="#fff"/><circle cx="124" cy="128" r="4.5" fill="#fff"/><circle cx="78" cy="139" r="2" fill="#fff" opacity=".8"/><circle cx="118" cy="139" r="2" fill="#fff" opacity=".8"/>
-    <path d="M94,152 Q100,158 106,152" stroke="#0d4b57" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  // daily
+  i => `<g class="ch ch-daily">
+<g class="all"><rect class="p1" x="10" y="8" width="180" height="62" rx="31" fill="#3d9cf6"/><rect class="p2" x="16" y="69" width="168" height="62" rx="31" fill="#3d9cf6"/><rect class="p3" x="10" y="130" width="180" height="62" rx="31" fill="#3d9cf6"/><rect x="30" y="40" width="140" height="120" fill="#3d9cf6"/>
+<g class="face"><g class="ey"><path d="M66.5 92 q9.5 11.78 19 0" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/><path d="M114.5 92 q9.5 11.78 19 0" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/></g><path d="M91 114 h18" stroke="#161616" stroke-width="5" stroke-linecap="round"/></g></g></g>`,
+  // travel
+  i => `<g class="ch ch-travel">
+<defs><clipPath id="bt${i}"><rect x="104" y="82" width="56" height="30" rx="15"/></clipPath></defs>
+<g class="all"><rect x="6" y="18" width="118" height="172" rx="54" fill="#2c8a4b"/><rect x="78" y="10" width="116" height="160" rx="54" fill="#2c8a4b"/><rect x="40" y="60" width="120" height="100" fill="#2c8a4b"/>
+<g class="el"><circle cx="66" cy="102" r="25" fill="#fff"/><circle class="pl" cx="58" cy="104" r="12.5" fill="#161616"/></g>
+<g class="er"><rect x="104" y="82" width="56" height="30" rx="15" fill="#fff"/><g clip-path="url(#bt${i})"><circle class="pr" cx="126" cy="104" r="13" fill="#161616"/></g></g></g></g>`,
+  // biz
+  i => `<g class="ch ch-biz">
+<g class="all"><rect x="8" y="10" width="184" height="96" rx="46" fill="#9560c4"/><rect x="8" y="94" width="184" height="96" rx="46" fill="#9560c4"/><rect x="22" y="60" width="156" height="80" fill="#9560c4"/>
+<g class="ew"><circle cx="72" cy="100" r="27" fill="#fff"/><circle cx="128" cy="100" r="27" fill="#fff"/></g>
+<g class="pu"><circle cx="61" cy="102" r="13" fill="#161616"/><circle cx="117" cy="102" r="13" fill="#161616"/></g></g></g>`,
+  // react
+  i => `<g class="ch ch-react">
+<g class="all"><circle class="lb1" cx="62" cy="62" r="50" fill="#ee7bb5"/><circle class="lb2" cx="138" cy="62" r="50" fill="#ee7bb5"/><circle class="lb3" cx="62" cy="138" r="50" fill="#ee7bb5"/><circle class="lb4" cx="138" cy="138" r="50" fill="#ee7bb5"/><rect x="60" y="60" width="80" height="80" fill="#ee7bb5"/>
+<g class="fc"><path d="M68.5 86 q9.5 11.78 19 0" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/><path d="M112.5 86 q9.5 11.78 19 0" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/><path class="sm" d="M93 106 q7 10 14 0" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/></g></g></g>`,
 ];
 function viewHome(){
   const t = todayChunk, tc = catOf(t.cat), due = dueIds().length;
